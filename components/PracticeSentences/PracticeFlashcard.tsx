@@ -251,21 +251,23 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
                 Practice Sentence
               </span>
             </div>
-            {showAudioOnFront && (
-              <button
-                onClick={playAudio}
-                disabled={isPlaying || isRecording}
-                className="absolute top-4 right-4 p-3 rounded-2xl bg-black/20 text-white hover:bg-black/40 transition-all disabled:opacity-50"
-                aria-label="Play audio"
-              >
-                <Volume2 className={`w-5 h-5 ${isPlaying ? 'animate-pulse' : ''}`} />
-              </button>
-            )}
           </div>
           <div className="flex-1 p-8 flex flex-col items-center justify-center text-center relative">
-            <h2 className="text-2xl md:text-3xl font-headline font-bold text-gray-900 dark:text-[#e5ebfc] leading-tight mb-4">
-              {frontText}
-            </h2>
+            <div className="flex items-center justify-center gap-3 mb-4 w-full">
+              <h2 className="text-2xl md:text-3xl font-headline font-bold text-gray-900 dark:text-[#e5ebfc] leading-tight">
+                {frontText}
+              </h2>
+              {showAudioOnFront && (
+                <button
+                  onClick={playAudio}
+                  disabled={isPlaying || isRecording}
+                  className="p-3 rounded-2xl bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20 transition-all disabled:opacity-50 shrink-0"
+                  aria-label="Listen to the sentence"
+                >
+                  <Volume2 className={`w-6 h-6 ${isPlaying ? 'animate-pulse' : ''}`} />
+                </button>
+              )}
+            </div>
 
             <p className="text-sm text-gray-500 dark:text-[#a5abbb] max-w-[260px]">
               {showAudioOnFront
