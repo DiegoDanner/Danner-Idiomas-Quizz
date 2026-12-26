@@ -73,3 +73,14 @@
   background-image: linear-gradient(to bottom, rgba(255,255,255,0.8) 50%, transparent 50%);
   background-size: 100% 150px;
 }
+
+/* Tapping buttons/cards on touch devices should not select text
+   (which triggers the browser/Android selection + explanation popup). */
+button,
+a,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}

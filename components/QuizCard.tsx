@@ -85,8 +85,8 @@ export default function QuizCard({
         }}
         whileHover={{ y: -4 }}
         className={isHighlight 
-          ? "group relative overflow-hidden bg-[#5ba4f3] rounded-xl p-8 transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[280px] shadow-lg hover:shadow-[#5ba4f3]/40"
-          : "group relative bg-gray-50 dark:bg-[#121a28] rounded-xl p-8 hover:bg-white dark:hover:bg-[#1d2636] transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[280px] border border-gray-200 dark:border-[#424855]/10 shadow-sm hover:shadow-xl dark:hover:shadow-[#6cb2ff]/10"
+          ? "group relative overflow-hidden bg-[#5ba4f3] rounded-xl p-8 transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[280px] shadow-lg hover:shadow-[#5ba4f3]/40"
+          : "group relative bg-gray-50 dark:bg-[#121a28] rounded-xl p-8 hover:bg-white dark:hover:bg-[#1d2636] transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[280px] border border-gray-200 dark:border-[#424855]/10 shadow-sm hover:shadow-xl dark:hover:shadow-[#6cb2ff]/10"
         }
       >
         {!isHighlight && (
