@@ -25,9 +25,21 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
   const recognitionRef = useRef<any>(null);
   const finalTranscriptRef = useRef('');
   const hasUserSpokenRef = useRef(false);
+  const wantRecordingRef = useRef(false);
+  const interimTranscriptRef = useRef('');
+  const validateTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const normalize = (text: string) =>
-    text.toLowerCase().replace(/[^\w\s]/g, '').replace(/\s+/g, ' ').trim();
+    text
+      .toLowerCase()
+      .replace(/['’]/g, "'")
+      .replace(/\bi'm\b/g, 'i am')
+      .replace(/\b(it|that|what|there|here)'s\b/g, '$1 is')
+      .replace(/\b(don|doesn|didn|isn|aren|wasn|weren|haven|hasn|hadn|won|wouldn|couldn|shouldn)'t\b/g, '$1 not')
+      .replace(/\b(i|you|we|they)'(ve|re|ll|d)\b/g, '$1')
+      .replace(/[^\w\s]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
 
   const removeRepeatedWords = (text: string) => {
     const words = text.split(" ");
@@ -50,9 +62,18 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
     const expectedWords = normalizedExpected.split(" ");
     const spokenWords = cleanedSpoken.split(" ");
 
+    const closeEnough = (a: string, b: string) => {
+      if (a === b) return true;
+      if (a.length < 4 || b.length < 4) return false;
+      // allow one letter difference (recognizer often mishears an ending)
+      let diff = 0;
+      const len = Math.max(a.length, b.length);
+      for (let i = 0; i < len; i++) if (a[i] !== b[i]) diff++;
+      return diff <= 1;
+    };
     let matches = 0;
     expectedWords.forEach(word => {
-      if (spokenWords.includes(word)) {
+      if (spokenWords.some(spoken => closeEnough(word, spoken))) {
         matches++;
       }
     });
@@ -73,60 +94,96 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
     }
   }, [phrase.english, onComplete]);
 
-  const initRecognition = useCallback(() => {
+  const startRecognition = useCallback(() => {
     if (typeof window === 'undefined') return;
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) return;
+    if (!SpeechRecognition) {
+      setFeedback('error');
+      setTranscription('Speech recognition is not available in this browser.');
+      wantRecordingRef.current = false;
+      setIsRecording(false);
+      return;
+    }
 
+    // Fresh instance every time: reusing one after it ends throws on Android.
     const recognition = new SpeechRecognition();
     recognition.continuous = true;
     recognition.interimResults = true;
+    recognition.maxAlternatives = 3;
     recognition.lang = 'en-US';
 
     recognition.onresult = (event: any) => {
-      let fullText = "";
-      // Capture EVERYTHING from the beginning of the results array
-      for (let i = 0; i < event.results.length; i++) {
-        fullText += event.results[i][0].transcript;
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        // Pick the alternative that best matches the expected phrase.
+        const expectedWords = new Set(normalize(phrase.english).split(' '));
+        let best = result[0].transcript;
+        let bestScore = -1;
+        for (let a = 0; a < result.length; a++) {
+          const words = normalize(result[a].transcript).split(' ');
+          const score = words.filter(w => expectedWords.has(w)).length;
+          if (score > bestScore) { bestScore = score; best = result[a].transcript; }
+        }
+        if (result.isFinal) {
+          const segment = best.trim();
+          if (segment && !finalTranscriptRef.current.toLowerCase().endsWith(segment.toLowerCase())) {
+            finalTranscriptRef.current = `${finalTranscriptRef.current} ${segment}`.trim();
+          }
+        } else {
+          interim += best;
+        }
       }
-
-      // Update ref and state immediately with the full accumulated transcript
-      finalTranscriptRef.current = fullText.trim();
-      setTranscription(fullText.trim());
-      hasUserSpokenRef.current = true;
-    };
-
-    recognition.onend = () => {
-      setIsRecording(false);
-      // Fallback on onend: If transcript exists and user intended to speak -> validate
-      if (finalTranscriptRef.current && hasUserSpokenRef.current) {
-        validateResult(finalTranscriptRef.current);
+      interimTranscriptRef.current = interim.trim();
+      const live = `${finalTranscriptRef.current} ${interimTranscriptRef.current}`.trim();
+      if (live) {
+        setTranscription(live);
+        hasUserSpokenRef.current = true;
       }
     };
 
     recognition.onerror = (event: any) => {
-      if (event.error !== 'no-speech') {
-        console.error("Speech recognition error:", event.error);
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        wantRecordingRef.current = false;
+        setIsRecording(false);
         setFeedback('error');
+        setTranscription('Microphone permission was denied.');
+      }
+      // 'no-speech' / 'aborted' / 'network': onend restarts while user wants to record.
+    };
+
+    recognition.onend = () => {
+      if (wantRecordingRef.current) {
+        // Android ends recognition after a short pause; restart and keep
+        // accumulating instead of validating half a phrase.
+        setTimeout(() => {
+          if (!wantRecordingRef.current) return;
+          try { recognition.start(); } catch { startRecognition(); }
+        }, 150);
+        return;
       }
       setIsRecording(false);
+      const spoken = `${finalTranscriptRef.current} ${interimTranscriptRef.current}`.trim();
+      if (spoken && hasUserSpokenRef.current) {
+        validateResult(spoken);
+      }
     };
 
     recognitionRef.current = recognition;
-  }, [validateResult]);
+    try {
+      recognition.start();
+    } catch {
+      // already started; ignore
+    }
+  }, [phrase.english, validateResult]);
 
   useEffect(() => {
-    initRecognition();
     return () => {
-      if (recognitionRef.current) {
-        try {
-          recognitionRef.current.stop();
-        } catch {
-          // ignore
-        }
-      }
+      wantRecordingRef.current = false;
+      if (validateTimerRef.current) clearTimeout(validateTimerRef.current);
+      try { recognitionRef.current?.stop(); } catch { /* ignore */ }
     };
-  }, [initRecognition]);
+  }, []);
 
   const playTTS = useCallback(() => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
@@ -165,26 +222,33 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
     setFeedback(null);
     setTranscription('');
     finalTranscriptRef.current = '';
-    hasUserSpokenRef.current = true;
+    interimTranscriptRef.current = '';
+    hasUserSpokenRef.current = false;
+    wantRecordingRef.current = true;
     setIsRecording(true);
-    try {
-      recognitionRef.current?.start();
-    } catch (e) {
-      console.error("Error starting recognition:", e);
-      // Try re-initializing if it failed
-      initRecognition();
-      setTimeout(() => {
-        try { recognitionRef.current?.start(); } catch (err) { console.error("Retry failed:", err); }
-      }, 100);
-    }
+    startRecognition();
   };
 
   const handleStopRecording = () => {
-    try {
-      recognitionRef.current?.stop();
-    } catch {
-      // ignore
-    }
+    wantRecordingRef.current = false;
+    // Give the recognizer a moment to deliver the final words before validating.
+    if (validateTimerRef.current) clearTimeout(validateTimerRef.current);
+    validateTimerRef.current = setTimeout(() => {
+      try { recognitionRef.current?.stop(); } catch { /* ignore */ }
+      setIsRecording(false);
+      const spoken = `${finalTranscriptRef.current} ${interimTranscriptRef.current}`.trim();
+      if (spoken) {
+        validateResult(spoken);
+      } else {
+        setFeedback('error');
+        setTranscription('I could not hear you. Tap the microphone and try again.');
+      }
+    }, 600);
+  };
+
+  const toggleRecording = () => {
+    if (isRecording) handleStopRecording();
+    else handleStartRecording();
   };
 
   return (
@@ -218,10 +282,13 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
 
                 <div className="h-16 flex flex-col items-center justify-center w-full">
                   {isRecording ? (
-                    <div className="flex space-x-2">
+                    <div className="flex flex-col items-center space-y-2">
+                      <div className="flex space-x-2">
                       <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8 }} className="w-2.5 h-2.5 bg-[#6cb2ff] rounded-full" />
                       <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.2 }} className="w-2.5 h-2.5 bg-[#6cb2ff] rounded-full" />
                       <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.4 }} className="w-2.5 h-2.5 bg-[#6cb2ff] rounded-full" />
+                      </div>
+                      {transcription && <p className="text-sm italic text-gray-600 dark:text-[#a5abbb]">&quot;{transcription}&quot;</p>}
                     </div>
                   ) : transcription ? (
                     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center space-y-2">
@@ -256,12 +323,7 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
                   </motion.button>
                 )}
                 <button
-                  onMouseDown={(e) => { e.preventDefault(); handleStartRecording(); }}
-                  onMouseUp={(e) => { e.preventDefault(); handleStopRecording(); }}
-                  onMouseLeave={(e) => { e.preventDefault(); handleStopRecording(); }}
-                  onTouchStart={(e) => { e.preventDefault(); handleStartRecording(); }}
-                  onTouchEnd={(e) => { e.preventDefault(); handleStopRecording(); }}
-                  onTouchCancel={(e) => { e.preventDefault(); handleStopRecording(); }}
+                  onClick={toggleRecording}
                   className={`relative w-20 h-20 rounded-[2rem] flex items-center justify-center transition-all duration-500 ${isRecording ? 'bg-red-500 scale-110 shadow-[0_0_30px_rgba(239,68,68,0.4)]' : 'bg-[#6cb2ff] hover:bg-[#58a2f0] shadow-[0_0_20px_rgba(108,178,255,0.3)] hover:scale-105'}`}
                 >
                   {isRecording ? <MicOff size={28} className="text-white" /> : <Mic size={28} className="text-[#002442]" />}
@@ -270,7 +332,7 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
                   )}
                 </button>
                 <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500 dark:text-[#a5abbb] font-black">
-                  {isRecording ? 'Listening...' : 'Hold to speak'}
+                  {isRecording ? 'Listening... tap to stop' : 'Tap and speak'}
                 </p>
               </div>
             </motion.div>
