@@ -28,6 +28,7 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
   const wantRecordingRef = useRef(false);
   const interimTranscriptRef = useRef('');
   const validateTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const silenceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const normalize = (text: string) =>
     text
@@ -139,6 +140,12 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
       if (live) {
         setTranscription(live);
         hasUserSpokenRef.current = true;
+        // Auto-finish after 2.5s of silence so first-time users
+        // don't have to discover the second tap.
+        if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+        silenceTimerRef.current = setTimeout(() => {
+          if (wantRecordingRef.current) handleStopRecordingRef.current();
+        }, 2500);
       }
     };
 
@@ -181,6 +188,7 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
     return () => {
       wantRecordingRef.current = false;
       if (validateTimerRef.current) clearTimeout(validateTimerRef.current);
+      if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
       try { recognitionRef.current?.stop(); } catch { /* ignore */ }
     };
   }, []);
@@ -231,6 +239,7 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
 
   const handleStopRecording = () => {
     wantRecordingRef.current = false;
+    if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
     // Give the recognizer a moment to deliver the final words before validating.
     if (validateTimerRef.current) clearTimeout(validateTimerRef.current);
     validateTimerRef.current = setTimeout(() => {
@@ -245,6 +254,9 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
       }
     }, 600);
   };
+
+  const handleStopRecordingRef = useRef(handleStopRecording);
+  handleStopRecordingRef.current = handleStopRecording;
 
   const toggleRecording = () => {
     if (isRecording) handleStopRecording();
@@ -331,8 +343,10 @@ export default function Flashcard({ phrase, onNext, onPrevious, isFirst, isLast,
                     <motion.div initial={{ scale: 1, opacity: 0.5 }} animate={{ scale: 1.8, opacity: 0 }} transition={{ repeat: Infinity, duration: 1.2 }} className="absolute inset-0 bg-red-500 rounded-[2rem]" />
                   )}
                 </button>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500 dark:text-[#a5abbb] font-black">
-                  {isRecording ? 'Listening... tap to stop' : 'Tap and speak'}
+                <p className="text-xs text-center text-gray-500 dark:text-[#a5abbb] font-bold max-w-[260px]">
+                  {isRecording
+                    ? 'Listening... tap again when you finish, or just pause'
+                    : 'Tap the microphone, say the phrase, then tap again to finish'}
                 </p>
               </div>
             </motion.div>
