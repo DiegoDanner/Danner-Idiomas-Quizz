@@ -9,7 +9,7 @@ import { useAuthAction } from '@/hooks/useAuthAction';
 import { useAuth } from '@/context/AuthContext';
 import AuthModal from '@/components/AuthModal';
 import { saveQuizProgress } from '@/lib/progress';
-import { GoogleGenAI, Modality } from "@google/genai";
+import { speak } from '@/lib/speak';
 
 interface Question {
   sentence: string;
@@ -53,41 +53,6 @@ const QUESTIONS: Question[] = [
   { sentence: 'The politician ___ the issue in his speech.', verb: 'address', options: ['address', 'addresses', 'addresss'], answer: 'addresses', rule: 'Verbs ending in -ss: add "-es"', translation: 'O político aborda a questão em seu discurso.' },
 ];
 
-// Helper to convert PCM to WAV
-function pcmToWav(pcmData: Int16Array, sampleRate: number) {
-  const numChannels = 1;
-  const bytesPerSample = 2;
-  const buffer = new ArrayBuffer(44 + pcmData.length * bytesPerSample);
-  const view = new DataView(buffer);
-
-  const writeString = (offset: number, string: string) => {
-    for (let i = 0; i < string.length; i++) {
-      view.setUint8(offset + i, string.charCodeAt(i));
-    }
-  };
-
-  writeString(0, 'RIFF');
-  view.setUint32(4, 36 + pcmData.length * bytesPerSample, true);
-  writeString(8, 'WAVE');
-  writeString(12, 'fmt ');
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, numChannels, true);
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * numChannels * bytesPerSample, true);
-  view.setUint16(32, numChannels * bytesPerSample, true);
-  view.setUint16(34, 8 * bytesPerSample, true);
-  writeString(36, 'data');
-  view.setUint32(40, pcmData.length * bytesPerSample, true);
-
-  let offset = 44;
-  for (let i = 0; i < pcmData.length; i++) {
-    view.setInt16(offset, pcmData[i], true);
-    offset += 2;
-  }
-
-  return new Blob([view], { type: 'audio/wav' });
-}
 
 export default function ThirdPersonQuiz() {
   const [step, setStep] = useState<'rules' | 'quiz' | 'results'>('rules');
@@ -97,7 +62,6 @@ export default function ThirdPersonQuiz() {
   const [isAnswered, setIsAnswered] = useState(false);
   const [shuffledQuestions, setShuffledQuestions] = useState<Question[]>([]);
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const audioCache = useRef<Record<string, string>>({});
   const { performAction, showAuthModal, setShowAuthModal } = useAuthAction();
   const { user } = useAuth();
 
@@ -123,77 +87,9 @@ export default function ThirdPersonQuiz() {
     });
   };
 
-  const speakSentence = useCallback(async (sentence: string, answer: string) => {
-    const fullText = sentence.replace('___', answer);
-    if (audioCache.current[fullText]) {
-      const audio = new Audio(audioCache.current[fullText]);
-      audio.onended = () => setIsSpeaking(false);
-      setIsSpeaking(true);
-      audio.play().catch(() => setIsSpeaking(false));
-      return;
-    }
-
-    const fallbackSpeak = () => {
-      const utterance = new SpeechSynthesisUtterance(fullText);
-      utterance.lang = 'en-US';
-      utterance.onend = () => setIsSpeaking(false);
-      utterance.onerror = () => setIsSpeaking(false);
-      setIsSpeaking(true);
-      window.speechSynthesis.speak(utterance);
-    };
-
-    try {
-      setIsSpeaking(true);
-      
-      // Check if API key is selected
-      if (typeof window !== 'undefined' && (window as any).aistudio) {
-        const hasKey = await (window as any).aistudio.hasSelectedApiKey();
-        if (!hasKey) {
-          await (window as any).aistudio.openSelectKey();
-        }
-      }
-
-      const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY?.trim();
-      if (!apiKey) {
-        throw new Error("API Key not configured.");
-      }
-
-      const ai = new GoogleGenAI({ apiKey });
-      const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash-preview-tts",
-        contents: [{ parts: [{ text: `Say clearly: ${fullText}` }] }],
-        config: {
-          responseModalities: [Modality.AUDIO],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Charon' },
-            },
-          },
-        },
-      });
-
-      const base64Audio = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-      
-      if (base64Audio) {
-        const binaryString = atob(base64Audio);
-        const bytes = new Uint8Array(binaryString.length);
-        for (let i = 0; i < binaryString.length; i++) {
-          bytes[i] = binaryString.charCodeAt(i);
-        }
-        const pcm16 = new Int16Array(bytes.buffer);
-        const wavBlob = pcmToWav(pcm16, 24000);
-        const audioUrl = URL.createObjectURL(wavBlob);
-        audioCache.current[fullText] = audioUrl;
-        const audio = new Audio(audioUrl);
-        audio.onended = () => setIsSpeaking(false);
-        audio.play().catch(() => setIsSpeaking(false));
-      } else {
-        fallbackSpeak();
-      }
-    } catch (error) {
-      console.error("TTS Error:", error instanceof Error ? error.message : error);
-      fallbackSpeak();
-    }
+  const speakSentence = useCallback((sentence: string, answer: string) => {
+    setIsSpeaking(true);
+    speak(sentence.replace('___', answer), () => setIsSpeaking(false));
   }, []);
 
   const handleCheck = () => {
