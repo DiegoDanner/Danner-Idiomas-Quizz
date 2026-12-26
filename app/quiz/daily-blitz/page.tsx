@@ -332,9 +332,10 @@ export default function DailyBlitzQuiz() {
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-amber-400/5 p-6 rounded-2xl border border-amber-400/20"
+                    className="space-y-6"
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="bg-amber-400/5 p-6 rounded-2xl border border-amber-400/20">
+                      <div className="flex items-start gap-3">
                       <Lightbulb className="w-6 h-6 text-amber-400 shrink-0 mt-1" />
                       <div>
                         <p className="text-gray-900 dark:text-[#e5ebfc] font-medium mb-2">
@@ -342,15 +343,16 @@ export default function DailyBlitzQuiz() {
                             ? currentQuestion.answerOptions[selectedOption].rationale 
                             : "Time's up! The correct answer is highlighted above."}
                         </p>
-                        <button
-                          onClick={handleNext}
-                          className="mt-4 flex items-center gap-2 text-amber-400 font-bold hover:gap-3 transition-all"
-                        >
-                          {currentIndex === shuffledQuestions.length - 1 ? 'Finish Blitz' : 'Next Question'}
-                          <ArrowRight className="w-5 h-5" />
-                        </button>
+                      </div>
                       </div>
                     </div>
+                    <button
+                      onClick={handleNext}
+                      className="w-full bg-amber-400 text-[#422006] font-bold py-5 rounded-2xl text-xl flex items-center justify-center gap-2 hover:bg-amber-500 transition-all shadow-lg shadow-amber-400/20"
+                    >
+                      {currentIndex === shuffledQuestions.length - 1 ? 'Finish Blitz' : 'Next Question'}
+                      <ArrowRight className="w-6 h-6" />
+                    </button>
                   </motion.div>
                 ) : (
                   <motion.div
