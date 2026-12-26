@@ -300,14 +300,6 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
               {sentence.portuguese}
             </h2>
             <div className="flex items-center justify-between w-full gap-3">
-              <button
-                onClick={playAudio}
-                disabled={isPlaying || isRecording}
-                className="p-3 rounded-2xl bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20 transition-all disabled:opacity-50 shrink-0"
-                aria-label="Listen to the English sentence"
-              >
-                <Volume2 className={`w-6 h-6 ${isPlaying ? 'animate-pulse' : ''}`} />
-              </button>
               <p className="text-base md:text-lg text-gray-600 dark:text-[#a5abbb] flex-1">{sentence.english}</p>
               <button
                 onClick={toggleRecording}
