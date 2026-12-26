@@ -150,7 +150,7 @@ export default function DoctorPhrasesPage() {
                       </li>
                       <li className="flex items-center space-x-2">
                         <div className="w-1.5 h-1.5 bg-red-500 rounded-full" />
-                        <span>Hold <Mic size={14} className="inline text-red-500" /> and read aloud</span>
+                        <span>Tap <Mic size={14} className="inline text-red-500" />, read aloud, then tap again to finish</span>
                       </li>
                       <li className="flex items-center space-x-2">
                         <div className="w-1.5 h-1.5 bg-red-500 rounded-full" />

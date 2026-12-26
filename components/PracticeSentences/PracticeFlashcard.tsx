@@ -21,6 +21,9 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
   const recognitionRef = useRef<any>(null);
   const finalTranscriptRef = useRef('');
   const hasUserSpokenRef = useRef(false);
+  const wantRecordingRef = useRef(false);
+  const interimTranscriptRef = useRef('');
+  const silenceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const normalize = (text: string) =>
     text.toLowerCase().replace(/[^\w\s]/g, '').replace(/\s+/g, ' ').trim();
@@ -66,79 +69,125 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
     }
   }, [sentence.english]);
 
-  const initRecognition = useCallback(() => {
+  const startRecognition = useCallback(() => {
     if (typeof window === 'undefined') return;
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) return;
-
+    if (!SpeechRecognition) {
+      setFeedback('error');
+      setTranscription('Speech recognition is not available in this browser.');
+      wantRecordingRef.current = false;
+      setIsRecording(false);
+      return;
+    }
     const recognition = new SpeechRecognition();
     recognition.continuous = true;
     recognition.interimResults = true;
+    recognition.maxAlternatives = 3;
     recognition.lang = 'en-US';
 
     recognition.onresult = (event: any) => {
-      let fullText = "";
-      for (let i = 0; i < event.results.length; i++) {
-        fullText += event.results[i][0].transcript;
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        const expectedWords = new Set(normalize(sentence.english).split(' '));
+        let best = result[0].transcript;
+        let bestScore = -1;
+        for (let a = 0; a < result.length; a++) {
+          const words = normalize(result[a].transcript).split(' ');
+          const score = words.filter(w => expectedWords.has(w)).length;
+          if (score > bestScore) { bestScore = score; best = result[a].transcript; }
+        }
+        if (result.isFinal) {
+          const segment = best.trim();
+          if (segment && !finalTranscriptRef.current.toLowerCase().endsWith(segment.toLowerCase())) {
+            finalTranscriptRef.current = `${finalTranscriptRef.current} ${segment}`.trim();
+          }
+        } else {
+          interim += best;
+        }
       }
-      finalTranscriptRef.current = fullText.trim();
-      setTranscription(fullText.trim());
-      hasUserSpokenRef.current = true;
-    };
-
-    recognition.onend = () => {
-      setIsRecording(false);
-      if (finalTranscriptRef.current && hasUserSpokenRef.current) {
-        validateResult(finalTranscriptRef.current);
+      interimTranscriptRef.current = interim.trim();
+      const live = `${finalTranscriptRef.current} ${interimTranscriptRef.current}`.trim();
+      if (live) {
+        setTranscription(live);
+        hasUserSpokenRef.current = true;
+        if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+        silenceTimerRef.current = setTimeout(() => {
+          if (wantRecordingRef.current) handleStopRef.current();
+        }, 2500);
       }
     };
 
     recognition.onerror = (event: any) => {
-      if (event.error !== 'no-speech') {
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        wantRecordingRef.current = false;
+        setIsRecording(false);
         setFeedback('error');
+        setTranscription('Microphone permission was denied.');
+      }
+    };
+
+    recognition.onend = () => {
+      if (wantRecordingRef.current) {
+        setTimeout(() => {
+          if (!wantRecordingRef.current) return;
+          try { recognition.start(); } catch { startRecognition(); }
+        }, 150);
+        return;
       }
       setIsRecording(false);
+      const spoken = `${finalTranscriptRef.current} ${interimTranscriptRef.current}`.trim();
+      if (spoken && hasUserSpokenRef.current) validateResult(spoken);
     };
 
     recognitionRef.current = recognition;
-  }, [validateResult]);
+    try { recognition.start(); } catch { /* already started */ }
+  }, [sentence.english, validateResult]);
 
   useEffect(() => {
-    initRecognition();
     return () => {
-      if (recognitionRef.current) {
-        try {
-          recognitionRef.current.stop();
-        } catch { /* ignore */ }
-      }
+      wantRecordingRef.current = false;
+      if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+      try { recognitionRef.current?.stop(); } catch { /* ignore */ }
     };
-  }, [initRecognition]);
+  }, []);
 
-  const handleStartSentenceRecording = (e: React.MouseEvent | React.TouchEvent) => {
-    e.stopPropagation();
+  const handleStartSentenceRecording = () => {
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
     setFeedback(null);
     setTranscription('');
     finalTranscriptRef.current = '';
-    hasUserSpokenRef.current = true;
+    interimTranscriptRef.current = '';
+    hasUserSpokenRef.current = false;
+    wantRecordingRef.current = true;
     setIsRecording(true);
-    try {
-      recognitionRef.current?.start();
-    } catch (_err) {
-      initRecognition();
-      setTimeout(() => {
-        try { recognitionRef.current?.start(); } catch (e) { console.error(e); }
-      }, 100);
-    }
+    startRecognition();
   };
 
-  const handleStopSentenceRecording = (e: React.MouseEvent | React.TouchEvent) => {
+  const handleStopSentenceRecording = () => {
+    wantRecordingRef.current = false;
+    if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+    setTimeout(() => {
+      try { recognitionRef.current?.stop(); } catch { /* ignore */ }
+      setIsRecording(false);
+      const spoken = `${finalTranscriptRef.current} ${interimTranscriptRef.current}`.trim();
+      if (spoken) validateResult(spoken);
+      else {
+        setFeedback('error');
+        setTranscription('I could not hear you. Tap the microphone and try again.');
+      }
+    }, 600);
+  };
+
+  const handleStopRef = useRef(handleStopSentenceRecording);
+  handleStopRef.current = handleStopSentenceRecording;
+
+  const toggleRecording = (e: React.MouseEvent) => {
     e.stopPropagation();
-    try {
-      recognitionRef.current?.stop();
-    } catch { /* ignore */ }
+    if (isRecording) handleStopSentenceRecording();
+    else handleStartSentenceRecording();
   };
 
   const playAudio = (e: React.MouseEvent) => {
@@ -239,19 +288,13 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
                   <span className="italic truncate max-w-[200px]">&quot;{transcription}&quot;</span>
                 </div>
               ) : (
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Hold to Practice Reading</p>
+                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Tap the microphone, read aloud, then tap again to finish</p>
               )}
             </div>
 
             <div className="flex flex-col items-center">
               <button
-                onMouseDown={handleStartSentenceRecording}
-                onMouseUp={handleStopSentenceRecording}
-                onMouseLeave={handleStopSentenceRecording}
-                onTouchStart={handleStartSentenceRecording}
-                onTouchEnd={handleStopSentenceRecording}
-                onTouchCancel={handleStopSentenceRecording}
-                onClick={(e) => e.stopPropagation()}
+                onClick={toggleRecording}
                 className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${isRecording ? 'bg-red-500 scale-110 shadow-lg shadow-red-500/20' : 'bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20'}`}
               >
                 {isRecording ? <MicOff size={24} className="text-white" /> : <Mic size={24} />}
