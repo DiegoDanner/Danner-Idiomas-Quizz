@@ -199,7 +199,20 @@ export default function PracticeQuestionsQuiz() {
 
   const startQuiz = useCallback(() => {
     performAction(() => {
-      const shuffled = [...QUIZ_DATA].sort(() => Math.random() - 0.5);
+      const shuffle = <T,>(arr: T[]): T[] => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+      // Shuffle both the question order and the options inside each question,
+      // so the correct answer is not always in the same position.
+      const shuffled = shuffle(QUIZ_DATA).map((q) => ({
+        ...q,
+        answerOptions: shuffle(q.answerOptions),
+      }));
       setShuffledQuestions(shuffled);
       setStep('quiz');
       setCurrentIndex(0);
