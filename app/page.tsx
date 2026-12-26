@@ -17,7 +17,8 @@ import {
   Calendar,
   BookOpen,
   Plane,
-  GraduationCap
+  GraduationCap,
+  MessageSquareQuote
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import QuizCard from '@/components/QuizCard';
@@ -174,6 +175,16 @@ const QUIZZES = [
     actionText: 'Open Flashcards',
     actionColor: 'text-emerald-500',
     href: '/quiz/practice-sentences',
+  },
+  {
+    title: 'English Expressions',
+    description: '48 sayings English speakers really use, with the Portuguese equivalent, when to use each one, and an example with audio.',
+    icon: MessageSquareQuote,
+    iconColor: 'text-amber-500',
+    iconBg: 'bg-amber-500/10',
+    actionText: 'Open Flashcards',
+    actionColor: 'text-amber-500',
+    href: '/quiz/english-expressions',
   },
   {
     title: 'Storytelling Library',
