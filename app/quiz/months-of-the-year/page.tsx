@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mic, MicOff, Play, RefreshCw, Calendar, ArrowLeft } from 'lucide-react';
+import { Mic, MicOff, Play, RefreshCw, Calendar, ArrowLeft, Volume2, Check } from 'lucide-react';
+import { speak } from '@/lib/speak';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import AuthModal from '@/components/AuthModal';
@@ -46,6 +47,8 @@ export default function MonthsOfTheYearPage() {
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [lastMatched, setLastMatched] = useState<string | null>(null);
+  const wantListeningRef = useRef(false);
   const { performAction, showAuthModal, setShowAuthModal } = useAuthAction();
 
   const currentIndexRef = useRef(currentIndex);
@@ -58,7 +61,8 @@ export default function MonthsOfTheYearPage() {
     if (currentIndexRef.current < MONTHS.length) {
       const nextIndex = currentIndexRef.current + 1;
       setCurrentIndex(nextIndex);
-      setTranscript(''); // Clear transcript on match
+      setLastMatched(MONTHS[currentIndexRef.current]);
+      setTimeout(() => setLastMatched(null), 1500);
 
       if (nextIndex === MONTHS.length) {
         saveQuizProgress({
@@ -71,7 +75,8 @@ export default function MonthsOfTheYearPage() {
   }, []);
 
   useEffect(() => {
-    if (!started || currentIndexRef.current >= MONTHS.length) return;
+    if (!started || !isListening) return;
+    wantListeningRef.current = true;
 
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
@@ -79,62 +84,82 @@ export default function MonthsOfTheYearPage() {
       return;
     }
 
-    const recognition = new SpeechRecognition();
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    recognition.lang = 'en-US';
-
-    recognition.onresult = (event: any) => {
-      const current = event.resultIndex;
-      const result = event.results[current];
-      const text = result[0].transcript.trim().toLowerCase();
-      setTranscript(text);
-
-      const currentTarget = MONTHS[currentIndexRef.current];
-      if (currentTarget && text.includes(currentTarget.toLowerCase())) {
-        handleMatch();
-      }
+    // Common mishearings of month names
+    const ALIASES: Record<string, string[]> = {
+      JANUARY: ['january', 'januari'],
+      FEBRUARY: ['february', 'februari', 'febuary'],
+      MARCH: ['march', 'marsh', 'mark'],
+      APRIL: ['april', 'apryl'],
+      MAY: ['may', 'mei', 'me'],
+      JUNE: ['june', 'jun'],
+      JULY: ['july', 'julai'],
+      AUGUST: ['august', 'augusts'],
+      SEPTEMBER: ['september', 'septiembre'],
+      OCTOBER: ['october', 'octobre'],
+      NOVEMBER: ['november', 'novembre'],
+      DECEMBER: ['december', 'decembre'],
     };
 
-    recognition.onerror = (event: any) => {
-      if (event.error === 'not-allowed') {
-        console.error("Speech recognition error", event.error);
-        setError("Microphone permission denied.");
-        setIsListening(false);
-      }
-    };
+    let recognition: any = null;
+    let stopped = false;
 
-    recognition.onend = () => {
-      if (isListening && currentIndexRef.current < MONTHS.length) {
-        setTimeout(() => {
-          try {
-            recognition.start();
-          } catch {
-            // Ignore errors
+    const start = () => {
+      if (stopped || !wantListeningRef.current) return;
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 3;
+      recognition.lang = 'en-US';
+
+      recognition.onresult = (event: any) => {
+        const target = MONTHS[currentIndexRef.current];
+        if (!target) return;
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const result = event.results[i];
+          for (let a = 0; a < result.length; a++) {
+            const text = result[a].transcript.trim().toLowerCase();
+            if (a === 0 && text) setTranscript(text);
+            const words = text.replace(/[^a-z\s]/g, '').split(/\s+/);
+            if (ALIASES[target].some(alias => words.includes(alias))) {
+              handleMatch();
+              return;
+            }
           }
-        }, 200);
-      }
+        }
+      };
+
+      recognition.onerror = (event: any) => {
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          setError("Microphone permission denied.");
+          wantListeningRef.current = false;
+          setIsListening(false);
+        }
+      };
+
+      recognition.onend = () => {
+        // Android ends recognition after a pause: restart with a fresh
+        // instance so listening never silently dies.
+        if (!stopped && wantListeningRef.current && currentIndexRef.current < MONTHS.length) {
+          setTimeout(start, 250);
+        }
+      };
+
+      try { recognition.start(); } catch { setTimeout(start, 400); }
     };
 
-    if (isListening) {
-      setTimeout(() => {
-        try {
-          recognition.start();
-        } catch {
-          // Ignore errors
-        }
-      }, 200);
-    }
-
+    start();
     return () => {
-      recognition.stop();
+      stopped = true;
+      wantListeningRef.current = false;
+      try { recognition?.stop(); } catch {}
     };
   }, [started, isListening, handleMatch]);
 
   const startGame = () => {
     performAction(async () => {
       try {
-        await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(track => track.stop());
         setStarted(true);
         setIsListening(true);
         setError(null);
@@ -239,9 +264,23 @@ export default function MonthsOfTheYearPage() {
                       {transcript || <span className="text-zinc-500 italic">Listening...</span>}
                     </div>
                   </div>
-                  <div className="mt-4 sm:mt-6 text-yellow-400 font-black text-2xl sm:text-4xl drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] tracking-wide font-headline text-center">
-                    Say: {targetMonth}
+                  <div className="mt-4 sm:mt-6 flex items-center gap-3">
+                    <div className="text-yellow-400 font-black text-2xl sm:text-4xl drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] tracking-wide font-headline text-center">
+                      Say: {targetMonth}
+                    </div>
+                    <button
+                      onClick={() => speak(targetMonth.toLowerCase())}
+                      className="p-3 rounded-2xl bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30 transition-all shrink-0"
+                      aria-label="Listen to the month"
+                    >
+                      <Volume2 className="w-6 h-6" />
+                    </button>
                   </div>
+                  {lastMatched && (
+                    <div className="mt-3 flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-500/20 border border-green-500/40 text-green-300 font-bold">
+                      <Check size={16} /> {lastMatched}
+                    </div>
+                  )}
                 </div>
               )}
 
