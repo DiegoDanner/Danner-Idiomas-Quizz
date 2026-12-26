@@ -60,10 +60,8 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
 
     if (score >= 0.85) {
       setFeedback('success');
-      setTimeout(() => setIsFlipped(true), 1000);
     } else if (score >= 0.6) {
       setFeedback('almost');
-      setTimeout(() => setIsFlipped(true), 1500);
     } else {
       setFeedback('error');
     }
@@ -217,9 +215,7 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
   };
 
   const frontText = startLanguage === "english" ? sentence.english : sentence.portuguese;
-  const backText = startLanguage === "english" ? sentence.portuguese : sentence.english;
   const showAudioOnFront = startLanguage === "english";
-  const showAudioOnBack = startLanguage === "portuguese";
 
   // Reset flip state when sentence changes
   useEffect(() => {
@@ -271,35 +267,11 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
               {frontText}
             </h2>
 
-            <div className="h-12 flex flex-col items-center justify-center w-full mb-8">
-              {isRecording ? (
-                <div className="flex space-x-2">
-                  <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8 }} className="w-2 h-2 bg-[#6cb2ff] rounded-full" />
-                  <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.2 }} className="w-2 h-2 bg-[#6cb2ff] rounded-full" />
-                  <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.4 }} className="w-2 h-2 bg-[#6cb2ff] rounded-full" />
-                </div>
-              ) : transcription ? (
-                <div className={`flex items-center space-x-2 px-4 py-1.5 rounded-full text-xs font-medium ${
-                  feedback === 'success' ? 'bg-green-500/10 text-green-600' :
-                  feedback === 'almost' ? 'bg-yellow-500/10 text-yellow-600' :
-                  'bg-red-500/10 text-red-600'
-                }`}>
-                  {feedback === 'success' ? <Check size={14} /> : feedback === 'almost' ? <Check size={14} className="opacity-70" /> : <X size={14} />}
-                  <span className="italic truncate max-w-[200px]">&quot;{transcription}&quot;</span>
-                </div>
-              ) : (
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Tap the microphone, read aloud, then tap again to finish</p>
-              )}
-            </div>
-
-            <div className="flex flex-col items-center">
-              <button
-                onClick={toggleRecording}
-                className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${isRecording ? 'bg-red-500 scale-110 shadow-lg shadow-red-500/20' : 'bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20'}`}
-              >
-                {isRecording ? <MicOff size={24} className="text-white" /> : <Mic size={24} />}
-              </button>
-            </div>
+            <p className="text-sm text-gray-500 dark:text-[#a5abbb] max-w-[260px]">
+              {showAudioOnFront
+                ? 'Tap the speaker to listen, then flip the card to practice speaking.'
+                : 'Try to say it in English, then flip the card to practice.'}
+            </p>
 
             <p className="absolute bottom-6 left-8 text-[10px] uppercase tracking-[0.2em] text-gray-300 font-bold">
               Tap to Flip
@@ -322,26 +294,54 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
           </div>
 
           <div className="flex-1 flex flex-col items-center justify-center text-center w-full">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold leading-tight tracking-tight text-[#6cb2ff]">
-              {backText}
+            <h2 className="text-3xl md:text-4xl font-headline font-bold leading-tight tracking-tight text-[#6cb2ff] mb-6">
+              {sentence.portuguese}
             </h2>
-          </div>
-
-          <div className="w-full flex flex-col items-center relative">
-            {showAudioOnBack && (
+            <div className="flex items-center gap-3">
+              <p className="text-base md:text-lg text-gray-600 dark:text-[#a5abbb]">{sentence.english}</p>
               <button
                 onClick={playAudio}
-                disabled={isPlaying}
-                className="p-4 rounded-2xl bg-[#6cb2ff] text-[#002442] hover:bg-[#58a2f0] transition-all disabled:opacity-50 shadow-lg shadow-[#6cb2ff]/20"
-                aria-label="Play audio"
+                disabled={isPlaying || isRecording}
+                className="p-2.5 rounded-xl bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20 transition-all disabled:opacity-50 shrink-0"
+                aria-label="Listen to the English sentence"
               >
-                <Volume2 className={`w-6 h-6 ${isPlaying ? 'animate-pulse' : ''}`} />
+                <Volume2 className={`w-5 h-5 ${isPlaying ? 'animate-pulse' : ''}`} />
               </button>
-            )}
-             <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold">
-              Tap to Flip Back
-            </p>
+            </div>
+
+            <div className="h-12 flex flex-col items-center justify-center w-full mt-6 mb-4">
+              {isRecording ? (
+                <div className="flex space-x-2">
+                  <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8 }} className="w-2 h-2 bg-[#6cb2ff] rounded-full" />
+                  <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.2 }} className="w-2 h-2 bg-[#6cb2ff] rounded-full" />
+                  <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.4 }} className="w-2 h-2 bg-[#6cb2ff] rounded-full" />
+                </div>
+              ) : transcription ? (
+                <div className={`flex items-center space-x-2 px-4 py-1.5 rounded-full text-xs font-medium ${
+                  feedback === 'success' ? 'bg-green-500/10 text-green-600' :
+                  feedback === 'almost' ? 'bg-yellow-500/10 text-yellow-600' :
+                  'bg-red-500/10 text-red-600'
+                }`}>
+                  {feedback === 'success' ? <Check size={14} /> : feedback === 'almost' ? <Check size={14} className="opacity-70" /> : <X size={14} />}
+                  <span className="italic truncate max-w-[220px]">&quot;{transcription}&quot;</span>
+                </div>
+              ) : (
+                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Tap the microphone, read the English aloud, then tap again to finish</p>
+              )}
+            </div>
+
+            <button
+              onClick={toggleRecording}
+              className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${isRecording ? 'bg-red-500 scale-110 shadow-lg shadow-red-500/20' : 'bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20'}`}
+              aria-label="Practice speaking"
+            >
+              {isRecording ? <MicOff size={24} className="text-white" /> : <Mic size={24} />}
+            </button>
           </div>
+
+          <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold">
+            Tap to Flip Back
+          </p>
         </div>
       </motion.div>
     </div>
