@@ -10,10 +10,46 @@ import AuthModal from '@/components/AuthModal';
 import { useAuthAction } from '@/hooks/useAuthAction';
 import { saveQuizProgress } from '@/lib/progress';
 
-const MONTHS = [
-  "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
-  "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
-];
+const CATEGORIES: Record<string, { label: string; items: string[] }> = {
+  months: {
+    label: 'Months',
+    items: ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"],
+  },
+  days: {
+    label: 'Days of the Week',
+    items: ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"],
+  },
+  numbers: {
+    label: 'Numbers 1–20',
+    items: ["ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE","TEN","ELEVEN","TWELVE","THIRTEEN","FOURTEEN","FIFTEEN","SIXTEEN","SEVENTEEN","EIGHTEEN","NINETEEN","TWENTY"],
+  },
+  colors: {
+    label: 'Colors',
+    items: ["RED","BLUE","GREEN","YELLOW","ORANGE","PURPLE","PINK","BROWN","BLACK","WHITE"],
+  },
+};
+
+// Common mishearings + digit forms the recognizer may return
+const ALIASES: Record<string, string[]> = {
+  JANUARY: ['january','januari'], FEBRUARY: ['february','februari','febuary'],
+  MARCH: ['march','marsh','mark'], APRIL: ['april','apryl'], MAY: ['may','mei'],
+  JUNE: ['june','jun'], JULY: ['july','julai'], AUGUST: ['august'],
+  SEPTEMBER: ['september','septiembre'], OCTOBER: ['october'], NOVEMBER: ['november'],
+  DECEMBER: ['december'],
+  MONDAY: ['monday'], TUESDAY: ['tuesday','tuesdays'], WEDNESDAY: ['wednesday','wednesdays'],
+  THURSDAY: ['thursday','thursdays'], FRIDAY: ['friday','fridays'],
+  SATURDAY: ['saturday','saturdays'], SUNDAY: ['sunday','sundays'],
+  ONE: ['one','1','won'], TWO: ['two','2','to','too'], THREE: ['three','3','tree'],
+  FOUR: ['four','4','for'], FIVE: ['five','5'], SIX: ['six','6'], SEVEN: ['seven','7'],
+  EIGHT: ['eight','8','ate'], NINE: ['nine','9'], TEN: ['ten','10'],
+  ELEVEN: ['eleven','11'], TWELVE: ['twelve','12'], THIRTEEN: ['thirteen','13'],
+  FOURTEEN: ['fourteen','14'], FIFTEEN: ['fifteen','15'], SIXTEEN: ['sixteen','16'],
+  SEVENTEEN: ['seventeen','17'], EIGHTEEN: ['eighteen','18'], NINETEEN: ['nineteen','19'],
+  TWENTY: ['twenty','20'],
+  RED: ['red','read'], BLUE: ['blue'], GREEN: ['green'], YELLOW: ['yellow'],
+  ORANGE: ['orange'], PURPLE: ['purple'], PINK: ['pink'], BROWN: ['brown'],
+  BLACK: ['black'], WHITE: ['white'],
+};
 
 
 // Distance between each month sign on the road
@@ -44,6 +80,10 @@ function Cube({ month, positionY, isCurrent }: { month: string, positionY: numbe
 
 export default function MonthsOfTheYearPage() {
   const [started, setStarted] = useState(false);
+  const [category, setCategory] = useState<keyof typeof CATEGORIES>('months');
+  const ITEMS = CATEGORIES[category].items;
+  const itemsRef = useRef(ITEMS);
+  itemsRef.current = ITEMS;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
@@ -59,17 +99,17 @@ export default function MonthsOfTheYearPage() {
   }, [currentIndex]);
 
   const handleMatch = useCallback(() => {
-    if (currentIndexRef.current < MONTHS.length) {
+    if (currentIndexRef.current < itemsRef.current.length) {
       const nextIndex = currentIndexRef.current + 1;
       setCurrentIndex(nextIndex);
-      setLastMatched(MONTHS[currentIndexRef.current]);
+      setLastMatched(itemsRef.current[currentIndexRef.current]);
       setTimeout(() => setLastMatched(null), 1500);
 
-      if (nextIndex === MONTHS.length) {
+      if (nextIndex === itemsRef.current.length) {
         saveQuizProgress({
           quiz_id: 'months-of-the-year',
-          score: MONTHS.length,
-          total_questions: MONTHS.length
+          score: itemsRef.current.length,
+          total_questions: itemsRef.current.length
         });
       }
     }
@@ -85,21 +125,6 @@ export default function MonthsOfTheYearPage() {
       return;
     }
 
-    // Common mishearings of month names
-    const ALIASES: Record<string, string[]> = {
-      JANUARY: ['january', 'januari'],
-      FEBRUARY: ['february', 'februari', 'febuary'],
-      MARCH: ['march', 'marsh', 'mark'],
-      APRIL: ['april', 'apryl'],
-      MAY: ['may', 'mei', 'me'],
-      JUNE: ['june', 'jun'],
-      JULY: ['july', 'julai'],
-      AUGUST: ['august', 'augusts'],
-      SEPTEMBER: ['september', 'septiembre'],
-      OCTOBER: ['october', 'octobre'],
-      NOVEMBER: ['november', 'novembre'],
-      DECEMBER: ['december', 'decembre'],
-    };
 
     let recognition: any = null;
     let stopped = false;
@@ -113,15 +138,15 @@ export default function MonthsOfTheYearPage() {
       recognition.lang = 'en-US';
 
       recognition.onresult = (event: any) => {
-        const target = MONTHS[currentIndexRef.current];
+        const target = itemsRef.current[currentIndexRef.current];
         if (!target) return;
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const result = event.results[i];
           for (let a = 0; a < result.length; a++) {
             const text = result[a].transcript.trim().toLowerCase();
             if (a === 0 && text) setTranscript(text);
-            const words = text.replace(/[^a-z\s]/g, '').split(/\s+/);
-            if (ALIASES[target].some(alias => words.includes(alias))) {
+            const words = text.replace(/[^a-z0-9\s]/g, '').split(/\s+/);
+            if ((ALIASES[target] || [target.toLowerCase()]).some(alias => words.includes(alias))) {
               handleMatch();
               return;
             }
@@ -140,7 +165,7 @@ export default function MonthsOfTheYearPage() {
       recognition.onend = () => {
         // Android ends recognition after a pause: restart with a fresh
         // instance so listening never silently dies.
-        if (!stopped && wantListeningRef.current && currentIndexRef.current < MONTHS.length) {
+        if (!stopped && wantListeningRef.current && currentIndexRef.current < itemsRef.current.length) {
           setTimeout(start, 250);
         }
       };
@@ -176,8 +201,8 @@ export default function MonthsOfTheYearPage() {
     setIsListening(true);
   };
 
-  const isFinished = currentIndex >= MONTHS.length;
-  const targetMonth = !isFinished ? MONTHS[currentIndex] : "";
+  const isFinished = currentIndex >= ITEMS.length;
+  const targetMonth = !isFinished ? ITEMS[currentIndex] : "";
 
   return (
     <div className="min-h-screen bg-[#080e1a] transition-colors duration-300 overflow-hidden">
@@ -199,13 +224,25 @@ export default function MonthsOfTheYearPage() {
                 </div>
               </div>
               <h1 className="text-6xl font-black mb-6 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 drop-shadow-lg font-headline">
-                MONTH MASTER
+                SAY IT DOWN THE ROAD
               </h1>
               <p className="text-xl mb-8 max-w-md text-zinc-300 leading-relaxed">
-                Say the name of the month when it appears to advance down the road.
+                Pick a list, then say each word when it appears to advance down the road.
                 <br/><br/>
                 <span className="text-sm text-zinc-400">Requires microphone permission.</span>
               </p>
+
+              <div className="flex flex-wrap justify-center gap-2 mb-8">
+                {(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]).map(key => (
+                  <button
+                    key={key}
+                    onClick={() => { setCategory(key); setCurrentIndex(0); setTranscript(''); }}
+                    className={`px-5 py-2.5 rounded-full font-bold transition-all ${category === key ? 'bg-yellow-500 text-black' : 'bg-white/10 text-white hover:bg-white/20 border border-white/20'}`}
+                  >
+                    {CATEGORIES[key].label}
+                  </button>
+                ))}
+              </div>
 
               {error && (
                 <div className="mb-6 p-4 bg-red-500/20 border border-red-500 rounded-lg text-red-200">
@@ -242,7 +279,7 @@ export default function MonthsOfTheYearPage() {
                     transition={{ type: 'spring', stiffness: 55, damping: 20, mass: 1 }}
                   >
                     <div className="road-dash" />
-                    {MONTHS.map((month, i) =>
+                    {ITEMS.map((month, i) =>
                       i >= currentIndex - 1 && i <= currentIndex + 2 ? (
                         <Cube
                           key={month}
@@ -256,7 +293,7 @@ export default function MonthsOfTheYearPage() {
                 </div>
                 {/* progress */}
                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5 z-40">
-                  {MONTHS.map((month, i) => (
+                  {ITEMS.map((month, i) => (
                     <div
                       key={month}
                       className={`h-2 rounded-full transition-all duration-300 ${i < currentIndex ? 'w-6 bg-yellow-500' : i === currentIndex ? 'w-6 bg-white' : 'w-2 bg-zinc-600'}`}
@@ -283,7 +320,7 @@ export default function MonthsOfTheYearPage() {
                     <button
                       onClick={() => speak(targetMonth.toLowerCase())}
                       className="p-3 rounded-2xl bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30 transition-all shrink-0"
-                      aria-label="Listen to the month"
+                      aria-label="Listen to the word"
                     >
                       <Volume2 className="w-6 h-6" />
                     </button>
