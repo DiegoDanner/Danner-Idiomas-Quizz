@@ -82,6 +82,22 @@
     .beat-active span {
       color: white !important;
     }
+
+    /* Dark mode synced with the Danner Idiomas app header toggle */
+    html.dark body { background-color: #080e1a !important; color: #e5ebfc !important; }
+    html.dark header { background-color: rgba(8,14,26,0.95) !important; border-color: rgba(66,72,85,0.4) !important; }
+    html.dark .card-slide, html.dark .bg-white { background-color: #121a28 !important; }
+    html.dark .bg-amber-50, html.dark .bg-amber-50\/70, html.dark .bg-amber-50\/90,
+    html.dark .bg-stone-50, html.dark .bg-stone-50\/60, html.dark .bg-stone-100 { background-color: #1d2636 !important; }
+    html.dark .bg-amber-100 { background-color: rgba(234,179,8,0.15) !important; }
+    html.dark .text-stone-900, html.dark .text-stone-800, html.dark .text-stone-700 { color: #e5ebfc !important; }
+    html.dark .text-stone-600, html.dark .text-stone-500, html.dark .text-stone-400 { color: #a5abbb !important; }
+    html.dark .text-amber-900, html.dark .text-amber-950 { color: #fde68a !important; }
+    html.dark .border-amber-200, html.dark .border-amber-200\/90, html.dark .border-amber-300,
+    html.dark .border-stone-200, html.dark .border-stone-300 { border-color: rgba(66,72,85,0.45) !important; }
+    html.dark select { color: #fde68a !important; }
+    html.dark select option { color: #111827; }
+    html.dark ::-webkit-scrollbar-track { background: #121a28; }
   </style>
 </head>
 <body class="bg-amber-50/70 text-stone-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-amber-900 transition-colors duration-300">
@@ -1607,6 +1623,16 @@
     window.addEventListener('DOMContentLoaded', () => {
       initQuizStage();
       updateCardVisibility();
+    });
+  </script>
+
+  <script>
+    // Follow the app header dark-mode toggle (parent page sends the theme).
+    window.addEventListener('message', (e) => {
+      if (e.origin !== window.location.origin) return;
+      if (e.data && e.data.type === 'danner-theme') {
+        document.documentElement.classList.toggle('dark', e.data.theme === 'dark');
+      }
     });
   </script>
 </body>
