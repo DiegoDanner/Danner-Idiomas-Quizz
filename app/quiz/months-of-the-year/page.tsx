@@ -15,32 +15,6 @@ const MONTHS = [
   "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
 ];
 
-// Distance between each month cube on the road
-const SPACING = 1200;
-// Initial offset so the first cube is visible
-const INITIAL_OFFSET = 400;
-
-function Cube({ month, positionY, isCurrent }: { month: string, positionY: number, isCurrent: boolean }) {
-  return (
-    <div
-      className="absolute left-1/2 -translate-x-1/2 flex items-end justify-center transition-opacity duration-500 w-[280px] sm:w-[350px] h-[160px] sm:h-[200px]"
-      style={{
-        bottom: `${positionY}px`,
-        transformStyle: 'preserve-3d',
-        transform: 'rotateX(-90deg)', // Stand up perfectly straight relative to the road
-        transformOrigin: 'bottom center',
-        opacity: isCurrent ? 1 : 0.6,
-      }}
-    >
-      <div className={`relative w-full h-[120px] sm:h-[160px] flex items-center justify-center transition-all duration-500 ${isCurrent ? 'bg-white/20 shadow-[0_20px_60px_rgba(255,215,0,0.4)]' : 'bg-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]'} backdrop-blur-md border-t-4 sm:border-t-8 border-b-4 sm:border-b-8 border-yellow-500 px-4`}>
-        <span className="text-white font-black text-3xl sm:text-6xl tracking-widest drop-shadow-[0_5px_5px_rgba(0,0,0,1)] text-center break-words">
-          {month}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 export default function MonthsOfTheYearPage() {
   const [started, setStarted] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -230,26 +204,72 @@ export default function MonthsOfTheYearPage() {
               animate={{ opacity: 1 }}
               className="absolute inset-0"
             >
-              {/* 3D Scene */}
-              <div className="absolute inset-0 perspective-container flex items-center justify-center pointer-events-none">
-                <div className="camera-tilt">
+              {/* Road scene (lightweight: no giant 3D surface, no blur) */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none bg-gradient-to-b from-[#0b1220] via-[#080e1a] to-black">
+                {/* horizon glow */}
+                <div className="absolute left-1/2 top-[38%] -translate-x-1/2 w-[130vw] h-40 rounded-full bg-yellow-500/10 blur-3xl" />
+                {/* road trapezoid */}
+                <div
+                  className="absolute left-1/2 bottom-0 -translate-x-1/2 w-[150vw] sm:w-[900px] h-[62vh] bg-[#151515]"
+                  style={{ clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)' }}
+                >
+                  {/* center dashes moving toward the viewer */}
                   <motion.div
-                    className="road-surface"
-                    animate={{ y: currentIndex * SPACING }}
-                    transition={{ type: 'spring', stiffness: 30, damping: 15, mass: 1.5 }}
-                  >
-                    <div className="road-dash" />
+                    className="absolute left-1/2 top-0 bottom-0 w-2 sm:w-3 -translate-x-1/2"
+                    style={{
+                      backgroundImage: 'linear-gradient(to bottom, rgba(255,255,255,0.85) 45%, transparent 45%)',
+                      backgroundSize: '100% 90px',
+                    }}
+                    animate={{ backgroundPositionY: ['0px', '90px'] }}
+                    transition={{ repeat: Infinity, duration: 0.7, ease: 'linear' }}
+                  />
+                </div>
+                {/* yellow side lines */}
+                <div className="absolute left-1/2 bottom-0 h-[62vh] w-[150vw] sm:w-[900px] -translate-x-1/2">
+                  <div className="absolute bottom-0 left-[6%] w-2 sm:w-3 h-full bg-yellow-500 origin-bottom -rotate-[24deg] sm:-rotate-[20deg] rounded-full opacity-90" />
+                  <div className="absolute bottom-0 right-[6%] w-2 sm:w-3 h-full bg-yellow-500 origin-bottom rotate-[24deg] sm:rotate-[20deg] rounded-full opacity-90" />
+                </div>
 
-                    {/* Months */}
-                    {MONTHS.map((month, i) => (
-                      <Cube
-                        key={month}
-                        month={month}
-                        positionY={i * SPACING + INITIAL_OFFSET}
-                        isCurrent={i === currentIndex}
-                      />
-                    ))}
-                  </motion.div>
+                {/* next month, small on the horizon */}
+                {!isFinished && currentIndex + 1 < MONTHS.length && (
+                  <div className="absolute left-1/2 top-[34%] -translate-x-1/2 px-4 py-1.5 rounded-lg border border-yellow-500/40 bg-black/50 text-yellow-200/70 font-black tracking-widest text-sm sm:text-base whitespace-nowrap">
+                    {MONTHS[currentIndex + 1]}
+                  </div>
+                )}
+
+                {/* current month sign */}
+                <AnimatePresence mode="wait">
+                  {!isFinished && (
+                    <motion.div
+                      key={targetMonth}
+                      initial={{ opacity: 0, scale: 0.55, y: -70 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 1.5, y: 130 }}
+                      transition={{ type: 'spring', stiffness: 190, damping: 22 }}
+                      className="absolute left-1/2 top-[46%] -translate-x-1/2 w-[86vw] max-w-[430px]"
+                    >
+                      <div className="bg-[#101828]/95 border-y-8 border-yellow-500 rounded-2xl px-4 py-7 sm:py-9 shadow-[0_24px_60px_rgba(0,0,0,0.65)] text-center">
+                        <span className="text-white font-black text-4xl sm:text-6xl tracking-widest drop-shadow-[0_4px_4px_rgba(0,0,0,0.9)] break-words">
+                          {targetMonth}
+                        </span>
+                      </div>
+                      {/* sign posts */}
+                      <div className="flex justify-between px-10">
+                        <div className="w-2.5 h-16 bg-zinc-600 rounded-b" />
+                        <div className="w-2.5 h-16 bg-zinc-600 rounded-b" />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* progress */}
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5">
+                  {MONTHS.map((month, i) => (
+                    <div
+                      key={month}
+                      className={`h-2 rounded-full transition-all duration-300 ${i < currentIndex ? 'w-6 bg-yellow-500' : i === currentIndex ? 'w-6 bg-white' : 'w-2 bg-zinc-600'}`}
+                    />
+                  ))}
                 </div>
               </div>
 
