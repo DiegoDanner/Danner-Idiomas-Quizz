@@ -278,7 +278,7 @@ export default function MonthsOfTheYearPage() {
                     animate={{ y: currentIndex * SPACING }}
                     transition={{ type: 'spring', stiffness: 55, damping: 20, mass: 1 }}
                   >
-                    <div className="road-dash" />
+                    <div className="road-dash" style={{ bottom: `${Math.max(0, currentIndex * SPACING - 600)}px`, height: '5200px' }} />
                     {ITEMS.map((month, i) =>
                       i >= currentIndex - 1 && i <= currentIndex + 2 ? (
                         <Cube
