@@ -278,7 +278,18 @@ export default function MonthsOfTheYearPage() {
                     animate={{ y: currentIndex * SPACING }}
                     transition={{ type: 'spring', stiffness: 55, damping: 20, mass: 1 }}
                   >
-                    <div className="road-dash" style={{ bottom: `${Math.max(0, currentIndex * SPACING - 2200)}px`, height: '7600px' }} />
+                    {/* center dashes as small pieces near the player:
+                        one giant gradient element paints unreliably on phones */}
+                    {Array.from({ length: 40 }, (_, k) => {
+                      const dashIndex = Math.max(0, currentIndex * 5 - 10) + k;
+                      return (
+                        <div
+                          key={dashIndex}
+                          className="absolute left-1/2 w-[14px] h-[90px] bg-white/80 rounded"
+                          style={{ bottom: `${dashIndex * 180}px`, marginLeft: '-7px' }}
+                        />
+                      );
+                    })}
                     {ITEMS.map((month, i) =>
                       i >= currentIndex - 1 && i <= currentIndex + 2 ? (
                         <Cube
