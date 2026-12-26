@@ -64,7 +64,7 @@ export default function QuizCard({
     if (href) {
       performAction(() => {
         if (href.startsWith('http')) {
-          window.location.href = href;
+          window.open(href, '_blank', 'noopener,noreferrer');
         } else {
           router.push(href);
         }

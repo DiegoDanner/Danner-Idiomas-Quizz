@@ -124,7 +124,7 @@ export default function PracticeSentencesPage() {
         {/* Footer Link */}
         <Link href="/" className="mt-12 flex items-center gap-2 text-gray-500 hover:text-[#6cb2ff] font-bold transition-colors">
           <ArrowLeft size={18} />
-          <span>Back to Menu</span>
+          <span>Back to Home</span>
         </Link>
       </main>
 

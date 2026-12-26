@@ -408,7 +408,7 @@ export default function DailyBlitzQuiz() {
                     className="bg-gray-100 dark:bg-[#121a28] text-gray-900 dark:text-[#e5ebfc] px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 w-full sm:w-auto"
                   >
                     <ArrowLeft className="w-5 h-5" />
-                    Back to Menu
+                    Back to Home
                   </motion.button>
                 </Link>
               </div>

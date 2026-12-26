@@ -270,7 +270,7 @@ export default function MonthsOfTheYearPage() {
                         whileTap={{ scale: 0.95 }}
                         className="flex items-center gap-3 px-10 py-5 bg-white/10 text-white font-bold rounded-full text-2xl hover:bg-white/20 transition-all hover:scale-105 active:scale-95 border border-white/20 backdrop-blur-sm"
                       >
-                        <ArrowLeft size={28} /> Back to Menu
+                        <ArrowLeft size={28} /> Back to Home
                       </motion.button>
                     </Link>
                   </div>

@@ -285,9 +285,14 @@ export default function VerbToBeQuiz() {
               <h1 className="font-headline text-4xl md:text-5xl font-extrabold mb-6 text-gray-900 dark:text-[#e5ebfc]">
                 QUIZ: THE VERB <span className="text-[#91f8b8]">&quot;TO BE&quot;</span>
               </h1>
-              <p className="text-xl text-gray-600 dark:text-[#a5abbb] mb-12 max-w-lg mx-auto">
+              <p className="text-xl text-gray-600 dark:text-[#a5abbb] mb-6 max-w-lg mx-auto">
                 Complete the conversations by selecting the correct form of the verb &quot;to be&quot;. One sentence at a time!
               </p>
+              <div className="flex flex-wrap justify-center gap-3 mb-12 text-sm font-bold text-gray-600 dark:text-[#a5abbb]">
+                <span className="bg-gray-100 dark:bg-[#121a28] px-4 py-2 rounded-full border border-gray-200 dark:border-[#424855]/20">{flatLines.length} sentences</span>
+                <span className="bg-gray-100 dark:bg-[#121a28] px-4 py-2 rounded-full border border-gray-200 dark:border-[#424855]/20">{totalPossible} gaps to complete</span>
+                <span className="bg-gray-100 dark:bg-[#121a28] px-4 py-2 rounded-full border border-gray-200 dark:border-[#424855]/20">Easy</span>
+              </div>
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -395,7 +400,7 @@ export default function VerbToBeQuiz() {
                     className="bg-gray-100 dark:bg-[#121a28] text-gray-900 dark:text-[#e5ebfc] px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 w-full sm:w-auto"
                   >
                     <ArrowLeft className="w-5 h-5" />
-                    Back to Menu
+                    Back to Home
                   </motion.button>
                 </Link>
               </div>

@@ -86,7 +86,7 @@ const QUIZZES = [
   },
   {
     title: 'Vocabulary Memory Match',
-    description: 'Test your memory while expanding your lexicon. Fun matching games for business, travel, and more.',
+    description: 'Test your memory while expanding your food vocabulary. Match the pairs and listen to the pronunciation.',
     icon: Puzzle,
     iconColor: 'text-pink-400',
     iconBg: 'bg-pink-400/10',
@@ -208,7 +208,7 @@ const QUIZZES = [
   },
   {
     title: 'Placement Test',
-    description: 'Find out your English level. Take our comprehensive placement test to get personalized recommendations.',
+    description: 'Find out your English level: 55 questions, about 15 minutes. Opens our Portuguese placement test in a new tab.',
     icon: GraduationCap,
     iconColor: 'text-rose-500',
     iconBg: 'bg-rose-500/10',

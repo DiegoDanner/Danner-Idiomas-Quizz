@@ -6,12 +6,15 @@ import { motion } from 'framer-motion';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
 export default function Navbar() {
   const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const { user, signOut } = useAuth();
+  const pathname = usePathname();
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -30,9 +33,14 @@ export default function Navbar() {
     <header className="fixed top-0 z-50 w-full bg-white/80 dark:bg-[#080e1a]/80 backdrop-blur-xl border-b border-[#424855]/15 shadow-2xl shadow-black/40 transition-colors duration-300">
       <nav className="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto font-headline tracking-tight">
         <div className="flex items-center gap-8">
-          <a href="https://danneridiomas.netlify.app/" rel="noopener noreferrer" className="text-2xl font-bold text-[#6cb2ff]">Danner Idiomas</a>
-          <div className="hidden md:flex items-center gap-6">
-            <Link className="text-[#a5abbb] hover:text-[#6cb2ff] transition-colors" href="/">Menu</Link>
+          <Link href="/" className="text-2xl font-bold text-[#6cb2ff]">Danner Idiomas</Link>
+          <div className="flex items-center gap-6">
+            {pathname !== '/' && (
+              <Link className="flex items-center gap-1 text-[#a5abbb] hover:text-[#6cb2ff] transition-colors" href="/">
+                <ArrowLeft className="w-4 h-4" /> Home
+              </Link>
+            )}
+            <a className="hidden md:block text-[#a5abbb] hover:text-[#6cb2ff] transition-colors" href="https://danneridiomas.netlify.app/" target="_blank" rel="noopener noreferrer">Website</a>
           </div>
         </div>
         <div className="flex items-center gap-4">
