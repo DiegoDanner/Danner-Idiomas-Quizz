@@ -200,7 +200,7 @@ export default function MemoryMatch() {
                 {cards.map((card) => (
                   <div
                     key={card.id}
-                    className="aspect-square perspective-1000 cursor-pointer"
+                    className="aspect-square perspective-1000 cursor-pointer select-none"
                     onClick={() => handleCardClick(card.id)}
                   >
                     <motion.div

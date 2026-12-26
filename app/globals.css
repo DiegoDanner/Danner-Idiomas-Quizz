@@ -78,7 +78,8 @@
    (which triggers the browser/Android selection + explanation popup). */
 button,
 a,
-[role="button"] {
+[role="button"],
+.cursor-pointer {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
