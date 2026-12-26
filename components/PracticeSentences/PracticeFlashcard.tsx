@@ -309,12 +309,17 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
               </button>
             </div>
 
-            <div className="h-12 flex flex-col items-center justify-center w-full mt-6 mb-4">
+            <div className="min-h-12 flex flex-col items-center justify-center w-full mt-6 mb-4">
               {isRecording ? (
+                <div className="flex flex-col items-center gap-2">
                 <div className="flex space-x-2">
                   <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8 }} className="w-2 h-2 bg-[#6cb2ff] rounded-full" />
                   <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.2 }} className="w-2 h-2 bg-[#6cb2ff] rounded-full" />
                   <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.4 }} className="w-2 h-2 bg-[#6cb2ff] rounded-full" />
+                </div>
+                {transcription
+                  ? <p className="text-sm italic text-gray-600 dark:text-[#a5abbb] text-center leading-snug">&quot;{transcription}&quot;</p>
+                  : <p className="text-xs text-gray-400">Listening... tap again when you finish, or just pause.</p>}
                 </div>
               ) : transcription ? (
                 <div className={`flex items-center space-x-2 px-4 py-1.5 rounded-full text-xs font-medium ${
@@ -323,7 +328,7 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
                   'bg-red-500/10 text-red-600'
                 }`}>
                   {feedback === 'success' ? <Check size={14} /> : feedback === 'almost' ? <Check size={14} className="opacity-70" /> : <X size={14} />}
-                  <span className="italic truncate max-w-[220px]">&quot;{transcription}&quot;</span>
+                  <span className="italic text-center leading-snug">&quot;{transcription}&quot;</span>
                 </div>
               ) : (
                 <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Tap the microphone, read the English aloud, then tap again to finish</p>
