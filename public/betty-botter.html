@@ -114,6 +114,15 @@
     html.dark [class*="text-sky-700"], html.dark [class*="text-sky-800"], html.dark [class*="text-sky-900"] { color: #7dd3fc !important; }
     html.dark .card-slide { box-shadow: 0 20px 40px -20px rgba(0,0,0,0.7) !important; }
     html.dark .karaoke-active { background: linear-gradient(120deg, rgba(234,179,8,0.35), rgba(234,179,8,0.2)) !important; }
+
+    /* Metronome beat squares + phonetic chips in dark mode */
+    html.dark [id^="beatBox-"] { background-color: #1d2636 !important; border-color: rgba(66,72,85,0.6) !important; color: #e5ebfc !important; }
+    html.dark [id^="beatBox-"] span { color: #a5abbb !important; }
+    html.dark [id^="beatBox-"].beat-active { background-color: #b45309 !important; color: #fff !important; }
+    html.dark [id^="beatBox-"].beat-active span { color: #fde68a !important; }
+    html.dark [class*="hover:bg-amber-100"]:hover, html.dark [class*="hover:bg-emerald-100"]:hover,
+    html.dark [class*="hover:bg-rose-100"]:hover, html.dark [class*="hover:bg-sky-100"]:hover,
+    html.dark [class*="hover:bg-stone-100"]:hover, html.dark [class*="hover:bg-stone-200"]:hover { background-color: #27324a !important; }
   </style>
 </head>
 <body class="bg-amber-50/70 text-stone-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-amber-900 transition-colors duration-300">
