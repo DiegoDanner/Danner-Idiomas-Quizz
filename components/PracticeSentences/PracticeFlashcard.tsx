@@ -297,15 +297,22 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
             <h2 className="text-3xl md:text-4xl font-headline font-bold leading-tight tracking-tight text-[#6cb2ff] mb-6">
               {sentence.portuguese}
             </h2>
-            <div className="flex items-center gap-3">
-              <p className="text-base md:text-lg text-gray-600 dark:text-[#a5abbb]">{sentence.english}</p>
+            <div className="flex items-center justify-between w-full gap-3">
               <button
                 onClick={playAudio}
                 disabled={isPlaying || isRecording}
-                className="p-2.5 rounded-xl bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20 transition-all disabled:opacity-50 shrink-0"
+                className="p-3 rounded-2xl bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20 transition-all disabled:opacity-50 shrink-0"
                 aria-label="Listen to the English sentence"
               >
-                <Volume2 className={`w-5 h-5 ${isPlaying ? 'animate-pulse' : ''}`} />
+                <Volume2 className={`w-6 h-6 ${isPlaying ? 'animate-pulse' : ''}`} />
+              </button>
+              <p className="text-base md:text-lg text-gray-600 dark:text-[#a5abbb] flex-1">{sentence.english}</p>
+              <button
+                onClick={toggleRecording}
+                className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300 shrink-0 ${isRecording ? 'bg-red-500 scale-110 shadow-lg shadow-red-500/20' : 'bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20'}`}
+                aria-label="Practice speaking"
+              >
+                {isRecording ? <MicOff size={22} className="text-white" /> : <Mic size={22} />}
               </button>
             </div>
 
@@ -335,13 +342,6 @@ export default function PracticeFlashcard({ sentence, startLanguage }: PracticeF
               )}
             </div>
 
-            <button
-              onClick={toggleRecording}
-              className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${isRecording ? 'bg-red-500 scale-110 shadow-lg shadow-red-500/20' : 'bg-[#6cb2ff]/10 text-[#6cb2ff] hover:bg-[#6cb2ff]/20'}`}
-              aria-label="Practice speaking"
-            >
-              {isRecording ? <MicOff size={24} className="text-white" /> : <Mic size={24} />}
-            </button>
           </div>
 
           <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold">
