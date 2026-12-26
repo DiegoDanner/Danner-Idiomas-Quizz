@@ -274,7 +274,7 @@ export default function MonthsOfTheYearPage() {
                 <div className="camera-tilt">
                   <motion.div
                     className="road-surface"
-                    style={{ willChange: 'transform' }}
+                    style={{ willChange: 'transform', height: `${ITEMS.length * SPACING + 3000}px` }}
                     animate={{ y: currentIndex * SPACING }}
                     transition={{ type: 'spring', stiffness: 55, damping: 20, mass: 1 }}
                   >
