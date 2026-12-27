@@ -1,4 +1,5 @@
 import { LEO_COVER, LEO_PAGES } from './leos-images';
+import { JOURNEY_COVER, JOURNEY_PAGES } from './journey-images';
 export type GlossaryWord = {
   id: string;
   word: string;
@@ -37,7 +38,7 @@ export const stories: BookData[] = [
     title: 'The Language Journey',
     description: "Discover how learning a new language can open doors and connect you to people from all over the world.",
     author: 'Diego Danner',
-    coverImage: '/images/storytelling/cover.jpg',
+    coverImage: JOURNEY_COVER,
     glossary: {
       baffled: {
         id: 'baffled',
@@ -85,7 +86,7 @@ export const stories: BookData[] = [
     pages: [
       {
         id: 1,
-        imageUrl: '/images/storytelling/page-1.jpg',
+        imageUrl: JOURNEY_PAGES[0],
         imageAlt: 'A young boy reading a book in a cozy room',
         content: [
           { text: "Leo lived in a small town. He loved reading, but sometimes he found books in languages he couldn't understand. He felt " },
@@ -96,7 +97,7 @@ export const stories: BookData[] = [
       },
       {
         id: 2,
-        imageUrl: '/images/storytelling/page-2.jpg',
+        imageUrl: JOURNEY_PAGES[1],
         imageAlt: 'A dusty old dictionary in an attic',
         content: [
           { text: 'One day, he found a dusty old dictionary in the attic. It was filled with strange symbols and letters. It was highly ' },
@@ -107,7 +108,7 @@ export const stories: BookData[] = [
       },
       {
         id: 3,
-        imageUrl: '/images/storytelling/page-3.jpg',
+        imageUrl: JOURNEY_PAGES[2],
         imageAlt: 'Boy writing down words in a notebook',
         content: [
           { text: 'He started learning a few words every day. "Hola", "Bonjour", "Ciao". It felt like a secret code he had to ' },
@@ -118,7 +119,7 @@ export const stories: BookData[] = [
       },
       {
         id: 4,
-        imageUrl: '/images/storytelling/page-4.jpg',
+        imageUrl: JOURNEY_PAGES[3],
         imageAlt: 'A new family moving in next door',
         content: [
           { text: 'When a new family moved next door, they spoke a different language. Leo was ' },
@@ -129,7 +130,7 @@ export const stories: BookData[] = [
       },
       {
         id: 5,
-        imageUrl: '/images/storytelling/page-5.jpg',
+        imageUrl: JOURNEY_PAGES[4],
         imageAlt: 'Kids laughing and sharing food',
         content: [
           { text: 'Their faces lit up! They shared food, stories, and laughter. Leo realized that language was a bridge, creating a beautiful ' },
@@ -140,7 +141,7 @@ export const stories: BookData[] = [
       },
       {
         id: 6,
-        imageUrl: '/images/storytelling/page-6.jpg',
+        imageUrl: JOURNEY_PAGES[5],
         imageAlt: 'A boy looking at a globe',
         content: [
           { text: 'From that day on, Leo knew that every new word he learned was a key to a new adventure. The world felt ' },
