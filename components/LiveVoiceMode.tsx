@@ -21,6 +21,8 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [subtitle, setSubtitle] = useState('');
   const subtitleDoneRef = useRef(true);
+  const subtitleBoxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { const el = subtitleBoxRef.current; if (el) el.scrollTop = el.scrollHeight; }, [subtitle]);
   
   const audioStreamerRef = useRef<AudioStreamer | null>(null);
   const sessionRef = useRef<any>(null);
@@ -439,7 +441,7 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
         </div>
 
         {/* Status Indicator */}
-        <div className="w-full bg-white/5 border border-white/10 rounded-3xl p-4 h-[110px] flex items-center justify-center text-center shadow-inner overflow-y-auto">
+        <div className="w-full bg-white/5 border border-white/10 rounded-3xl p-4 min-h-[80px] max-h-[180px] flex items-center justify-center text-center shadow-inner overflow-y-auto" ref={subtitleBoxRef}>
           <AnimatePresence mode="wait">
             <motion.p
               key={isConnecting ? "connecting" : isConnected ? (isSpeaking ? "speaking" : "listening") : "lost"}
