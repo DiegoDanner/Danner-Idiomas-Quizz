@@ -286,6 +286,7 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
             if ((message.serverContent as any)?.turnComplete) {
               subtitleDoneRef.current = true;
               setIsSpeaking(false);
+              setTimeout(() => { if (subtitleDoneRef.current) setSubtitle(''); }, 2500);
             }
             if (message.serverContent?.interrupted) {
               addLog("Interrupted");
@@ -438,7 +439,7 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
         </div>
 
         {/* Status Indicator */}
-        <div className="w-full bg-white/5 border border-white/10 rounded-3xl p-6 min-h-[80px] flex items-center justify-center text-center shadow-inner overflow-hidden">
+        <div className="w-full bg-white/5 border border-white/10 rounded-3xl p-4 h-[110px] flex items-center justify-center text-center shadow-inner overflow-y-auto">
           <AnimatePresence mode="wait">
             <motion.p
               key={isConnecting ? "connecting" : isConnected ? (isSpeaking ? "speaking" : "listening") : "lost"}
