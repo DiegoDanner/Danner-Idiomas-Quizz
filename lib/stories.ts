@@ -1,3 +1,4 @@
+import { LEO_COVER, LEO_PAGES } from './leos-images';
 export type GlossaryWord = {
   id: string;
   word: string;
@@ -155,7 +156,7 @@ export const stories: BookData[] = [
     title: "Leo's Night of Star-Dust and Stories",
     description: "An interactive storybook about a boy discovering the magic of Grammy's house, featuring interactive vocabulary and text-to-speech.",
     author: 'Diego Danner',
-    coverImage: '/images/storytelling/leos-world/cover.jpg',
+    coverImage: LEO_COVER,
     glossary: {
       clutching: {
         id: 'clutching',
@@ -224,7 +225,7 @@ export const stories: BookData[] = [
     pages: [
       {
         id: 1,
-        imageUrl: '/images/storytelling/leos-world/page-1.jpg',
+        imageUrl: LEO_PAGES[0],
         imageAlt: 'Leo standing on the porch with his blue suitcase',
         content: [
           { text: 'Leo stood on the front porch, ' },
@@ -237,7 +238,7 @@ export const stories: BookData[] = [
       },
       {
         id: 2,
-        imageUrl: '/images/storytelling/leos-world/page-2.jpg',
+        imageUrl: LEO_PAGES[1],
         imageAlt: 'Grammy Elspeth opening the door for Leo',
         content: [
           { text: 'Suddenly, the front door ' },
@@ -248,7 +249,7 @@ export const stories: BookData[] = [
       },
       {
         id: 3,
-        imageUrl: '/images/storytelling/leos-world/page-3.jpg',
+        imageUrl: LEO_PAGES[2],
         imageAlt: 'Grammy handing Leo a wooden spoon in the kitchen',
         content: [
           { text: 'Inside, the kitchen smelled like cinnamon and secrets. Grammy Elspeth handed Leo a wooden spoon that was almost as long as his arm. "We aren\'t just making dessert," she whispered, ' },
@@ -259,7 +260,7 @@ export const stories: BookData[] = [
       },
       {
         id: 4,
-        imageUrl: '/images/storytelling/leos-world/page-4.jpg',
+        imageUrl: LEO_PAGES[3],
         imageAlt: 'Leo laughing as flour puffs into the air',
         content: [
           { text: 'Leo stirred the dough until his arms felt like jelly. When he tipped the jar of silver sugar, a cloud of flour ' },
@@ -272,7 +273,7 @@ export const stories: BookData[] = [
       },
       {
         id: 5,
-        imageUrl: '/images/storytelling/leos-world/page-5.jpg',
+        imageUrl: LEO_PAGES[4],
         imageAlt: 'Grammy and Leo reading a book in a velvet armchair',
         content: [
           { text: 'While the cookies baked, they moved to the living room and climbed into a big, velvet armchair. Grammy Elspeth pulled a heavy book from the shelf. Its cover was worn and ' },
@@ -283,7 +284,7 @@ export const stories: BookData[] = [
       },
       {
         id: 6,
-        imageUrl: '/images/storytelling/leos-world/page-6.jpg',
+        imageUrl: LEO_PAGES[5],
         imageAlt: 'Leo looking at dragon shadows on the wall',
         content: [
           { text: 'As Grammy read, the shadows on the wall seemed to change. They didn\'t look like scary shapes anymore; they looked like the tall, friendly kings and dancing dragons from the story. Leo realized that Grammy\'s house wasn\'t just a house—it was a kingdom waiting for an ' },
@@ -294,7 +295,7 @@ export const stories: BookData[] = [
       },
       {
         id: 7,
-        imageUrl: '/images/storytelling/leos-world/page-7.jpg',
+        imageUrl: LEO_PAGES[6],
         imageAlt: 'Leo hugging his bear in the dark hallway',
         content: [
           { text: 'But when the clock chimed for bedtime, the hallway looked very long and very dark. Leo hugged his stuffed bear, Barnaby, against his chest. "Grammy," he asked softly, "what if the dark is too big in the guest room?"' },
@@ -303,7 +304,7 @@ export const stories: BookData[] = [
       },
       {
         id: 8,
-        imageUrl: '/images/storytelling/leos-world/page-8.jpg',
+        imageUrl: LEO_PAGES[7],
         imageAlt: 'Grammy showing Leo a Star-Light Lantern',
         content: [
           { text: 'Grammy Elspeth reached into a wooden trunk and pulled out a small, glass lantern. When she ' },
@@ -314,7 +315,7 @@ export const stories: BookData[] = [
       },
       {
         id: 9,
-        imageUrl: '/images/storytelling/leos-world/page-9.jpg',
+        imageUrl: LEO_PAGES[8],
         imageAlt: 'Leo sleeping peacefully with his bear and the lantern',
         content: [
           { text: 'Leo watched the golden light of the lantern dance on the ceiling. He felt like a knight resting after a great adventure. He wasn\'t nervous anymore; he was excited for the morning and the pancakes Grammy had promised. Before he knew it, he was fast asleep, dreaming of silver sugar and stars.' },
