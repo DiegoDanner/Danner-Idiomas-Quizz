@@ -362,21 +362,31 @@ export default function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* Toggle Button */}
+      {/* Toggle Button: bubble only, label expands on hover, draggable */}
       <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 bg-[#6cb2ff] text-white pl-4 pr-5 py-3.5 rounded-full shadow-2xl border-2 border-white/40 hover:bg-[#6cb2ff]/90 transition-all pointer-events-auto select-none"
+        animate={{ x: position.x, y: position.y }}
+        transition={{ type: 'tween', duration: 0 }}
+        whileHover={isDragging ? undefined : { scale: 1.05 }}
+        whileTap={isDragging ? undefined : { scale: 0.95 }}
+        onClick={handleClick}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        style={{ touchAction: 'none' }}
+        title="Falar com Teacher Danner (arraste para mover)"
         aria-label={isOpen ? 'Fechar chat' : 'Falar com Teacher Danner'}
+        className="group relative flex items-center gap-2 bg-[#6cb2ff] text-white p-4 rounded-full shadow-2xl border-2 border-white/40 hover:bg-[#6cb2ff]/90 transition-colors pointer-events-auto select-none cursor-grab active:cursor-grabbing"
       >
         {isOpen ? <X className="w-6 h-6" /> : (
           <>
+            <span className="font-bold whitespace-nowrap overflow-hidden max-w-0 opacity-0 group-hover:max-w-[220px] group-hover:opacity-100 transition-all duration-300 ease-in-out">
+              Falar com Teacher Danner
+            </span>
             <span className="relative">
               <MessageCircle className="w-6 h-6" />
               <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 border-2 border-[#6cb2ff] rounded-full" />
             </span>
-            <span className="font-bold whitespace-nowrap">Falar com Teacher Danner</span>
           </>
         )}
       </motion.button>
