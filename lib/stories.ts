@@ -2,6 +2,7 @@ import { LEO_COVER, LEO_PAGES } from './leos-images';
 import { JOURNEY_COVER, JOURNEY_PAGES } from './journey-images';
 import { BENTO_COVER, BENTO_PAGES } from './bento-images';
 import { TOM_COVER, TOM_PAGES } from './tom-images';
+import { PIZZA_COVER, PIZZA_PAGES } from './pizza-images';
 export type GlossaryWord = {
   id: string;
   word: string;
@@ -500,6 +501,90 @@ export const stories: BookData[] = [
           { text: ' the ice cream. Scoop, smile, scoop, smile! At the end of the day, Tom knew one thing for sure: he loved his job.' },
         ],
         rawText: 'All day, Tom worked as a cashier and scooped the ice cream. Scoop, smile, scoop, smile! At the end of the day, Tom knew one thing for sure: he loved his job.',
+      },
+    ],
+  },
+
+  {
+    id: 'pizza-delivery',
+    title: 'Pizza Delivery',
+    description: "Tom is hungry — and very lazy. So he orders a pizza and waits... and waits... on the couch.",
+    author: 'Diego Danner',
+    coverImage: PIZZA_COVER,
+    glossary: {
+      hungry: { id: 'hungry', word: 'hungry', definition: 'Wanting to eat.', example: 'Tom was hungry, but lazy too.', pronunciation: '/ˈhʌŋ.ɡri/' },
+      leftovers: { id: 'leftovers', word: 'leftovers', definition: 'Food that remains from an earlier meal.', example: 'He didn\'t want to heat up leftovers.', pronunciation: '/ˈleftˌoʊ.vərz/' },
+      ordered: { id: 'ordered', word: 'ordered', definition: 'Asked for something to be brought or made.', example: 'He ordered a small pizza.', pronunciation: '/ˈɔːr.dərd/' },
+      waited: { id: 'waited', word: 'waited', definition: 'Stayed until something happened.', example: 'He waited for the pizza to arrive.', pronunciation: '/ˈweɪ.tɪd/' },
+      doorbell: { id: 'doorbell', word: 'doorbell', definition: 'A bell at the door that visitors ring.', example: 'He heard the doorbell ring.', pronunciation: '/ˈdɔːr.bel/' },
+      smelled: { id: 'smelled', word: 'smelled', definition: 'Had a particular odor.', example: 'The pizza smelled so good.', pronunciation: '/smeld/' },
+      tip: { id: 'tip', word: 'tip', definition: 'Extra money you give for good service.', example: 'He gave him a good tip.', pronunciation: '/tɪp/' },
+      full: { id: 'full', word: 'full', definition: 'Having eaten enough.', example: 'He was full and happy.', pronunciation: '/fʊl/' },
+    },
+    pages: [
+      { id: 1, imageUrl: PIZZA_PAGES[0], imageAlt: 'Tom hungry and lazy on the couch',
+        content: [
+          { text: 'Tom was ' },
+          { text: 'hungry', isWord: true, wordId: 'hungry' },
+          { text: ', but he was lazy too. His stomach went rumble, rumble, rumble. "I want pizza," he said to the ceiling.' },
+        ],
+        rawText: 'Tom was hungry, but he was lazy too. His stomach went rumble, rumble, rumble. "I want pizza," he said to the ceiling.',
+      },
+      { id: 2, imageUrl: PIZZA_PAGES[1], imageAlt: 'Tom too lazy to cook',
+        content: [
+          { text: 'He didn\'t want to cook. He didn\'t want to go to a restaurant. He didn\'t even want to heat up ' },
+          { text: 'leftovers', isWord: true, wordId: 'leftovers' },
+          { text: '! Cooking was too much work.' },
+        ],
+        rawText: 'He didn\'t want to cook. He didn\'t want to go to a restaurant. He didn\'t even want to heat up leftovers! Cooking was too much work.',
+      },
+      { id: 3, imageUrl: PIZZA_PAGES[2], imageAlt: 'Tom ordering pizza online',
+        content: [
+          { text: 'Then Tom had a great idea. He decided to have a pizza delivered to him. He went on a pizza website and ' },
+          { text: 'ordered', isWord: true, wordId: 'ordered' },
+          { text: ' a small pizza. Click! Done!' },
+        ],
+        rawText: 'Then Tom had a great idea. He decided to have a pizza delivered to him. He went on a pizza website and ordered a small pizza. Click! Done!',
+      },
+      { id: 4, imageUrl: PIZZA_PAGES[3], imageAlt: 'Tom waiting for the pizza',
+        content: [
+          { text: 'Then Tom ' },
+          { text: 'waited', isWord: true, wordId: 'waited' },
+          { text: ' for the pizza to arrive. He waited on the couch. He waited and waited. His stomach rumbled louder and louder.' },
+        ],
+        rawText: 'Then Tom waited for the pizza to arrive. He waited on the couch. He waited and waited. His stomach rumbled louder and louder.',
+      },
+      { id: 5, imageUrl: PIZZA_PAGES[4], imageAlt: 'The doorbell ringing',
+        content: [
+          { text: 'Later, he heard the ' },
+          { text: 'doorbell', isWord: true, wordId: 'doorbell' },
+          { text: ' ring. Ding-dong! But Tom was too lazy to get up at first. "Five more minutes," he mumbled into the cushion.' },
+        ],
+        rawText: 'Later, he heard the doorbell ring. Ding-dong! But Tom was too lazy to get up at first. "Five more minutes," he mumbled into the cushion.',
+      },
+      { id: 6, imageUrl: PIZZA_PAGES[5], imageAlt: 'Tom opening the door',
+        content: [
+          { text: 'After five minutes, Tom finally got up and opened the door. The pizza ' },
+          { text: 'smelled', isWord: true, wordId: 'smelled' },
+          { text: ' so good! His eyes went wide. "Finally!" he cried.' },
+        ],
+        rawText: 'After five minutes, Tom finally got up and opened the door. The pizza smelled so good! His eyes went wide. "Finally!" he cried.',
+      },
+      { id: 7, imageUrl: PIZZA_PAGES[6], imageAlt: 'Tom paying the delivery man',
+        content: [
+          { text: 'Tom paid the delivery man, and he gave him a good ' },
+          { text: 'tip', isWord: true, wordId: 'tip' },
+          { text: ' too. "Thank you!" said the delivery man with a big smile.' },
+        ],
+        rawText: 'Tom paid the delivery man, and he gave him a good tip too. "Thank you!" said the delivery man with a big smile.',
+      },
+      { id: 8, imageUrl: PIZZA_PAGES[7], imageAlt: 'Tom eating the whole pizza',
+        content: [
+          { text: 'Tom sat back down on the couch and ate the whole pizza. Every slice! At last, he patted his belly. He was ' },
+          { text: 'full', isWord: true, wordId: 'full' },
+          { text: ' — and very, very happy.' },
+        ],
+        rawText: 'Tom sat back down on the couch and ate the whole pizza. Every slice! At last, he patted his belly. He was full — and very, very happy.',
       },
     ],
   },
