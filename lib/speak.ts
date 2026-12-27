@@ -33,3 +33,35 @@ export function speak(text: string, onDone?: () => void) {
   // Chrome/Android sometimes leaves synthesis paused after cancel().
   window.speechSynthesis.resume();
 }
+
+// Long text (stories): speak sentence by sentence so Android/Chrome
+// do not cut the utterance off, with a stop handle.
+let longSession = 0;
+
+export function speakLong(text: string, onDone?: () => void) {
+  if (typeof window === 'undefined' || !window.speechSynthesis) { onDone?.(); return; }
+  const session = ++longSession;
+  const sentences = text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [];
+  if (!sentences.length) { onDone?.(); return; }
+  window.speechSynthesis.cancel();
+  let i = 0;
+  const next = () => {
+    if (session !== longSession) return;
+    if (i >= sentences.length) { onDone?.(); return; }
+    const utterance = new SpeechSynthesisUtterance(sentences[i++]);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.92;
+    const voice = pickVoice();
+    if (voice) utterance.voice = voice;
+    utterance.onend = next;
+    utterance.onerror = next;
+    window.speechSynthesis.speak(utterance);
+    window.speechSynthesis.resume();
+  };
+  next();
+}
+
+export function stopSpeaking() {
+  longSession++;
+  if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
+}
