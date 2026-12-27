@@ -276,6 +276,15 @@ export default function ChatWidget() {
                         Como posso te ajudar com seu inglês hoje? Gramática, vocabulário ou dúvidas dos quizzes?
                       </p>
                     </div>
+                    <div className="px-6 pt-2 space-y-3">
+                      <button onClick={() => setIsVoiceMode(true)} className="w-full py-4 bg-[#6cb2ff] hover:bg-[#6cb2ff]/80 text-white rounded-2xl font-bold text-base shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        <Mic className="w-5 h-5" /> Conversar por voz
+                      </button>
+                      <button onClick={() => inputRef.current?.focus()} className="w-full py-4 bg-white/5 hover:bg-white/10 border-2 border-gray-700 text-white rounded-2xl font-bold text-base active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        <MessageCircle className="w-5 h-5" /> Escrever mensagem
+                      </button>
+                      <p className="text-gray-500 text-xs">Toque em uma opção para começar 👆</p>
+                    </div>
                   </div>
                 </div>
               )}
@@ -328,19 +337,6 @@ export default function ChatWidget() {
 
             {/* Input Area & Voice Mode Entry */}
             <div className="p-4 bg-[#161b22] border-t border-gray-800 flex flex-col gap-3">
-              <button
-                onClick={() => setIsVoiceMode(true)}
-                className="w-full py-3 px-4 bg-[#6cb2ff]/10 hover:bg-[#6cb2ff]/20 border border-[#6cb2ff]/30 rounded-xl flex items-center justify-center gap-3 transition-colors group"
-              >
-                <div className="w-8 h-8 rounded-full bg-[#6cb2ff]/20 flex items-center justify-center group-hover:bg-[#6cb2ff] transition-colors">
-                  <Mic className="w-4 h-4 text-[#6cb2ff] group-hover:text-white transition-colors" />
-                </div>
-                <div className="flex flex-col items-start text-left">
-                  <span className="text-[#6cb2ff] font-bold text-sm">Speak with Teacher Danner</span>
-                  <span className="text-[#6cb2ff]/60 text-xs">Real-time voice conversation</span>
-                </div>
-              </button>
-
               <div className="relative flex items-center gap-2">
                 <div className="relative flex-1">
                   <input
@@ -368,32 +364,21 @@ export default function ChatWidget() {
 
       {/* Toggle Button */}
       <motion.button
-        animate={{ x: position.x, y: position.y }}
-        transition={{ type: 'tween', duration: 0 }} // Instant update during drag
-        whileHover={isDragging ? undefined : { scale: 1.05 }}
-        whileTap={isDragging ? undefined : { scale: 0.95 }}
-        onClick={handleClick}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerCancel}
-        style={{ touchAction: 'none' }}
-        className="group relative flex items-center gap-3 bg-[#6cb2ff] text-white px-6 py-4 rounded-full shadow-2xl hover:bg-[#6cb2ff]/80 transition-all pointer-events-auto select-none"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center gap-2 bg-[#6cb2ff] text-white pl-4 pr-5 py-3.5 rounded-full shadow-2xl border-2 border-white/40 hover:bg-[#6cb2ff]/90 transition-all pointer-events-auto select-none"
+        aria-label={isOpen ? 'Fechar chat' : 'Falar com Teacher Danner'}
       >
-        <span className="font-bold whitespace-nowrap overflow-hidden max-w-0 group-hover:max-w-[200px] transition-all duration-500 ease-in-out">
-          Talk to Teacher Danner
-        </span>
-        <div className="relative flex items-center gap-2">
-          {isOpen ? <X className="w-6 h-6" /> : (
-            <>
-              <Mic className="w-4 h-4 text-white/50" />
+        {isOpen ? <X className="w-6 h-6" /> : (
+          <>
+            <span className="relative">
               <MessageCircle className="w-6 h-6" />
-            </>
-          )}
-          {!isOpen && (
-            <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 border-2 border-[#6cb2ff] rounded-full" />
-          )}
-        </div>
+              <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 border-2 border-[#6cb2ff] rounded-full" />
+            </span>
+            <span className="font-bold whitespace-nowrap">Falar com Teacher Danner</span>
+          </>
+        )}
       </motion.button>
     </div>
   );
