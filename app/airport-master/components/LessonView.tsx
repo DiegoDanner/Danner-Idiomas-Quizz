@@ -226,7 +226,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
       {/* Main Study Deck Area */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Side: Word Card & Visual Flashcard (8 cols) */}
-        <div className="lg:col-span-8 space-y-4">
+        <div className="lg:col-span-9 space-y-4">
           {/* Card Top Navigation & Sub-tabs */}
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
@@ -534,9 +534,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
         </div>
 
         {/* Right Side: Category Terms List & Diego Danner Grammar Guide (4 cols) */}
-        <div className="lg:col-span-4 space-y-4">
+        <div className="lg:col-span-3 space-y-3">
           {/* Terms in this Stage List */}
-          <details className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <details className="bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-xl w-fit max-w-full">
             <summary className="cursor-pointer text-sm font-bold text-white select-none">📋 Words in this stage — tap to open</summary>
             <div className="space-y-3 mt-3">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -591,7 +591,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
           </details>
 
           {/* Diego Danner Grammar Box */}
-          <details className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <details className="bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-xl w-fit max-w-full">
             <summary className="cursor-pointer text-sm font-bold text-amber-400 select-none">💡 Grammar tips — tap to open</summary>
             <div className="space-y-3 mt-3">
             <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
