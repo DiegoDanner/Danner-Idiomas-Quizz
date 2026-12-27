@@ -1,5 +1,6 @@
 import { LEO_COVER, LEO_PAGES } from './leos-images';
 import { JOURNEY_COVER, JOURNEY_PAGES } from './journey-images';
+import { BENTO_COVER, BENTO_PAGES } from './bento-images';
 export type GlossaryWord = {
   id: string;
   word: string;
@@ -322,6 +323,98 @@ export const stories: BookData[] = [
           { text: 'Leo watched the golden light of the lantern dance on the ceiling. He felt like a knight resting after a great adventure. He wasn\'t nervous anymore; he was excited for the morning and the pancakes Grammy had promised. Before he knew it, he was fast asleep, dreaming of silver sugar and stars.' },
         ],
         rawText: 'Leo watched the golden light of the lantern dance on the ceiling. He felt like a knight resting after a great adventure. He wasn\'t nervous anymore; he was excited for the morning and the pancakes Grammy had promised. Before he knew it, he was fast asleep, dreaming of silver sugar and stars.',
+      },
+    ],
+  },
+
+  {
+    id: 'bento-rainy-day',
+    title: 'Bento and the Rainy Day Raft',
+    description: 'Bento the capybara and his friend Lila turn a rainy day into a river adventure, rescuing a baby bird along the way.',
+    author: 'Diego Danner',
+    coverImage: BENTO_COVER,
+    glossary: {
+      riverbank: { id: 'riverbank', word: 'riverbank', definition: 'The land at the side of a river.', example: 'Bento lived on the riverbank, under a big tree.', pronunciation: '/ˈrɪv.ər.bæŋk/' },
+      gathered: { id: 'gathered', word: 'gathered', definition: 'Came together in one place.', example: 'Dark clouds gathered over the river.', pronunciation: '/ˈɡæð.ərd/' },
+      umbrella: { id: 'umbrella', word: 'umbrella', definition: 'A thing you hold over your head to stay dry in the rain.', example: 'Lila arrived with a big yellow umbrella.', pronunciation: '/ʌmˈbrel.ə/' },
+      raft: { id: 'raft', word: 'raft', definition: 'A flat boat made of logs tied together.', example: 'They built a little raft from logs and rope.', pronunciation: '/ræft/' },
+      floating: { id: 'floating', word: 'floating', definition: 'Moving gently on top of the water.', example: 'Soon they were floating down the river.', pronunciation: '/ˈfloʊ.tɪŋ/' },
+      stranded: { id: 'stranded', word: 'stranded', definition: 'Stuck in a place and unable to leave.', example: 'A baby bird was stranded on a branch.', pronunciation: '/ˈstræn.dɪd/' },
+      rainbow: { id: 'rainbow', word: 'rainbow', definition: 'A colorful arc in the sky after rain.', example: 'A rainbow appeared over the river.', pronunciation: '/ˈreɪn.boʊ/' },
+      fireflies: { id: 'fireflies', word: 'fireflies', definition: 'Small insects that glow at night.', example: 'Fireflies began to glow around them.', pronunciation: '/ˈfaɪər.flaɪz/' },
+    },
+    pages: [
+      {
+        id: 1, imageUrl: BENTO_PAGES[0], imageAlt: 'Bento the capybara waking up by the river',
+        content: [
+          { text: 'Bento the capybara lived on the ' },
+          { text: 'riverbank', isWord: true, wordId: 'riverbank' },
+          { text: ', under a big, friendly tree. Every morning, the birds sang him awake. "What a perfect day!" he said, stretching his little legs.' },
+        ],
+        rawText: 'Bento the capybara lived on the riverbank, under a big, friendly tree. Every morning, the birds sang him awake. "What a perfect day!" he said, stretching his little legs.',
+      },
+      {
+        id: 2, imageUrl: BENTO_PAGES[1], imageAlt: 'Dark clouds gathering over the river',
+        content: [
+          { text: 'But soon, dark clouds ' },
+          { text: 'gathered', isWord: true, wordId: 'gathered' },
+          { text: ' over the river. Plip! Plop! The first raindrops fell on Bento\'s nose. "Oh no," he whispered. "The river is rising!"' },
+        ],
+        rawText: 'But soon, dark clouds gathered over the river. Plip! Plop! The first raindrops fell on Bento\'s nose. "Oh no," he whispered. "The river is rising!"',
+      },
+      {
+        id: 3, imageUrl: BENTO_PAGES[2], imageAlt: 'Lila arriving with a yellow umbrella',
+        content: [
+          { text: '"Bento!" called a happy voice. It was Lila, his best friend, splashing through the puddles in her yellow boots. She held a big ' },
+          { text: 'umbrella', isWord: true, wordId: 'umbrella' },
+          { text: ' over them both. "Rainy days are adventure days!" she laughed.' },
+        ],
+        rawText: '"Bento!" called a happy voice. It was Lila, his best friend, splashing through the puddles in her yellow boots. She held a big umbrella over them both. "Rainy days are adventure days!" she laughed.',
+      },
+      {
+        id: 4, imageUrl: BENTO_PAGES[3], imageAlt: 'Bento and Lila building a raft',
+        content: [
+          { text: 'Together, they tied logs with rope and built a little ' },
+          { text: 'raft', isWord: true, wordId: 'raft' },
+          { text: '. Bento pushed with his strong legs. Lila pulled the rope tight. "Ready, Captain Bento?" she asked.' },
+        ],
+        rawText: 'Together, they tied logs with rope and built a little raft. Bento pushed with his strong legs. Lila pulled the rope tight. "Ready, Captain Bento?" she asked.',
+      },
+      {
+        id: 5, imageUrl: BENTO_PAGES[4], imageAlt: 'Floating on the raft in gentle rain',
+        content: [
+          { text: 'Soon they were ' },
+          { text: 'floating', isWord: true, wordId: 'floating' },
+          { text: ' down the river, laughing in the gentle rain. The ducks swam beside them like a parade. "Faster, faster!" giggled Lila.' },
+        ],
+        rawText: 'Soon they were floating down the river, laughing in the gentle rain. The ducks swam beside them like a parade. "Faster, faster!" giggled Lila.',
+      },
+      {
+        id: 6, imageUrl: BENTO_PAGES[5], imageAlt: 'Rescuing a baby bird',
+        content: [
+          { text: 'Suddenly, Bento heard a tiny cry. A baby bird was ' },
+          { text: 'stranded', isWord: true, wordId: 'stranded' },
+          { text: ' on a branch in the water. "Don\'t worry, little one," said Lila softly, reaching out her hand. "We\'ve got you."' },
+        ],
+        rawText: 'Suddenly, Bento heard a tiny cry. A baby bird was stranded on a branch in the water. "Don\'t worry, little one," said Lila softly, reaching out her hand. "We\'ve got you."',
+      },
+      {
+        id: 7, imageUrl: BENTO_PAGES[6], imageAlt: 'Rainbow over the river',
+        content: [
+          { text: 'The rain stopped, and a beautiful ' },
+          { text: 'rainbow', isWord: true, wordId: 'rainbow' },
+          { text: ' appeared over the river. The baby bird flew up to its mother in the tree. "You did it!" cheered Lila, clapping her hands.' },
+        ],
+        rawText: 'The rain stopped, and a beautiful rainbow appeared over the river. The baby bird flew up to its mother in the tree. "You did it!" cheered Lila, clapping her hands.',
+      },
+      {
+        id: 8, imageUrl: BENTO_PAGES[7], imageAlt: 'Sunset picnic with fireflies',
+        content: [
+          { text: 'That evening, they shared sweet oranges under the big tree while ' },
+          { text: 'fireflies', isWord: true, wordId: 'fireflies' },
+          { text: ' began to glow. "See?" smiled Lila. "A rainy day can be the best day of all."' },
+        ],
+        rawText: 'That evening, they shared sweet oranges under the big tree while fireflies began to glow. "See?" smiled Lila. "A rainy day can be the best day of all."',
       },
     ],
   },
