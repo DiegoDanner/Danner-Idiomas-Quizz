@@ -90,9 +90,9 @@ export default function Book({ pages, title, coverImage, onWordClick, glossary, 
   };
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto aspect-[1.2/1] sm:aspect-[1.5/1] md:aspect-[2/1] [perspective:2500px] flex items-center justify-center p-2" style={{ width: 'min(100%, calc((100dvh - 175px) * 1.9))' }}>
+    <div className="relative w-full max-w-5xl mx-auto aspect-[1/1.05] sm:aspect-[1.5/1] md:aspect-[2/1] [perspective:2500px] flex items-center justify-center p-0 sm:p-2" style={{ width: 'min(100%, calc((100dvh - 150px) * 1.9))' }}>
       <motion.div
-        className="relative w-full h-full max-w-[96%] max-h-[96%] flex cursor-pointer"
+        className="relative w-full h-full max-w-full sm:max-w-[96%] max-h-full sm:max-h-[96%] flex cursor-pointer"
         style={{ transformStyle: 'preserve-3d' }}
         animate={{
           x: currentSheet === 0 ? '-25%' : currentSheet === sheets.length ? '25%' : '0%',

@@ -64,7 +64,7 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
     <div className="min-h-screen bg-[#f4f1ea] dark:bg-[#080e1a] transition-colors duration-300">
       <Navbar />
 
-      <main className="pt-20 pb-4 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col items-center gap-3">
+      <main className="pt-20 pb-4 px-1 sm:px-6 max-w-7xl mx-auto flex flex-col items-center gap-3">
         <div className="w-full flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/storytelling"
