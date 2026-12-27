@@ -946,37 +946,41 @@
             The story is actually quite simple. Entenda para dar vida à entonação!
           </p>
         </div>
+        <button id="storyListenBtn" onclick="toggleStoryAudio()" class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm shadow-md transition flex items-center gap-2 flex-shrink-0">
+          <span id="storyListenIcon">🔊</span>
+          <span id="storyListenLabel">Listen to the story</span>
+        </button>
       </div>
 
       <!-- 4 Story Panels -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
 
-        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
-          <div class="text-2xl">🛒</div>
+        <div id="storyPanel-0" class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5 transition-all">
+          <div class="flex items-center justify-between"><div class="text-2xl">🛒</div><button onclick="speakStoryPanel(0)" class="p-2 rounded-xl bg-white text-stone-600 shadow-sm border border-stone-200" aria-label="Listen">🔊</button></div>
           <h4 class="font-display font-bold text-stone-900 text-sm">1. The Shopping</h4>
           <p class="text-xs text-stone-600 leading-relaxed">
             Betty Botter bought some butter, but when she tasted it, she said: “This butter's bitter.”
           </p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1.5">
-          <div class="text-2xl">😖</div>
+        <div id="storyPanel-1" class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1.5 transition-all">
+          <div class="flex items-center justify-between"><div class="text-2xl">😖</div><button onclick="speakStoryPanel(1)" class="p-2 rounded-xl bg-white text-stone-600 shadow-sm border border-stone-200" aria-label="Listen">🔊</button></div>
           <h4 class="font-display font-bold text-stone-900 text-sm">2. Bitter Taste</h4>
           <p class="text-xs text-stone-600 leading-relaxed">
             <strong class="text-rose-800">Bitter</strong> means having a sharp, unpleasant taste that ruins food.
           </p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-1.5">
-          <div class="text-2xl">🥣</div>
+        <div id="storyPanel-2" class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-1.5 transition-all">
+          <div class="flex items-center justify-between"><div class="text-2xl">🥣</div><button onclick="speakStoryPanel(2)" class="p-2 rounded-xl bg-white text-stone-600 shadow-sm border border-stone-200" aria-label="Listen">🔊</button></div>
           <h4 class="font-display font-bold text-stone-900 text-sm">3. The Batter</h4>
           <p class="text-xs text-stone-600 leading-relaxed">
             <strong class="text-sky-800">Batter</strong> is the mixture used to make cakes, pancakes, or muffins.
           </p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-          <div class="text-2xl">🥞</div>
+        <div id="storyPanel-3" class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5 transition-all">
+          <div class="flex items-center justify-between"><div class="text-2xl">🥞</div><button onclick="speakStoryPanel(3)" class="p-2 rounded-xl bg-white text-stone-600 shadow-sm border border-stone-200" aria-label="Listen">🔊</button></div>
           <h4 class="font-display font-bold text-stone-900 text-sm">4. Better Butter</h4>
           <p class="text-xs text-stone-600 leading-relaxed">
             So she bought <strong class="text-emerald-800">better butter</strong> and made her bitter batter better!
@@ -1234,6 +1238,42 @@
       synth.speak(utterance);
     }
 
+
+    /* CARD 7: listen to the story */
+    const STORY_PANELS = [
+      "Betty Botter bought some butter, but when she tasted it, she said: This butter's bitter.",
+      "Bitter means having a sharp, unpleasant taste that ruins food.",
+      "Batter is the mixture used to make cakes, pancakes, or muffins.",
+      "So she bought better butter and made her bitter batter better!",
+      "In simple English: Betty bought bad-tasting butter. She didn't want to put it in her cake or pancake mixture, so she bought better butter instead. And the whole joke is that butter, better, bitter, and batter sound extremely similar, making the sentence increasingly difficult to pronounce!"
+    ];
+    let storyPlaying = false;
+    function highlightStoryPanel(i) {
+      [0,1,2,3].forEach(n => {
+        const el = document.getElementById('storyPanel-' + n);
+        if (el) el.style.outline = n === i ? '3px solid #f59e0b' : '';
+      });
+    }
+    function setStoryBtn(playing) {
+      storyPlaying = playing;
+      const icon = document.getElementById('storyListenIcon');
+      const label = document.getElementById('storyListenLabel');
+      if (icon) icon.textContent = playing ? '⏹️' : '🔊';
+      if (label) label.textContent = playing ? 'Stop' : 'Listen to the story';
+      if (!playing) highlightStoryPanel(-1);
+    }
+    function speakStoryPanel(i) { setStoryBtn(false); highlightStoryPanel(i); speakWord(STORY_PANELS[i], () => highlightStoryPanel(-1)); }
+    function toggleStoryAudio() {
+      if (storyPlaying) { stopSpeech(); setStoryBtn(false); return; }
+      setStoryBtn(true);
+      const step = (i) => {
+        if (!storyPlaying) return;
+        if (i >= STORY_PANELS.length) { setStoryBtn(false); return; }
+        highlightStoryPanel(i < 4 ? i : -1);
+        speakWord(STORY_PANELS[i], () => step(i + 1));
+      };
+      step(0);
+    }
     function speakSequence(wordsArray, currentIndex = 0) {
       if (currentIndex >= wordsArray.length) return;
       speakWord(wordsArray[currentIndex], () => {

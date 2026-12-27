@@ -27,7 +27,7 @@ export default function BettyBotterLabPage() {
         <iframe
           ref={iframeRef}
           onLoad={sendTheme}
-          src="/betty-botter.html?v=6"
+          src="/betty-botter.html?v=7"
           className="w-full h-full border-none block"
           title="Betty Botter Lab"
           allow="microphone; camera; display-capture; autoplay"
