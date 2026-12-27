@@ -28,9 +28,12 @@ export default function Page({ page, onWordClick, isLeftPage, glossary, displayT
           />
         </div>
       ) : (
-        <div className="flex-1 p-6 md:p-12 flex flex-col justify-center overflow-y-auto">
+        <div className="flex-1 p-4 sm:p-6 md:p-10 flex flex-col justify-center overflow-hidden">
           <div className="max-w-prose mx-auto">
-            <div className="text-lg md:text-xl lg:text-2xl leading-relaxed font-serif text-gray-800 dark:text-[#e5ebfc]">
+            <div
+              className="leading-relaxed font-serif text-gray-800 dark:text-[#e5ebfc]"
+              style={{ fontSize: page.rawText.length > 220 ? 'clamp(0.8rem, 1.6vw, 1.15rem)' : page.rawText.length > 150 ? 'clamp(0.9rem, 1.9vw, 1.35rem)' : 'clamp(1rem, 2.2vw, 1.6rem)' }}
+            >
               {page.content.map((segment: any, idx: number) => (
                 <InteractiveWord
                   key={idx}
