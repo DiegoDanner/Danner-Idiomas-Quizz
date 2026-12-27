@@ -179,10 +179,10 @@ export const LessonView: React.FC<LessonViewProps> = ({
           <div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-sky-400" />
-              <span>Interactive Airport Lessons</span>
+              <span>1 · Choose a stage 👆</span>
             </h2>
             <p className="text-sm text-slate-400">
-              Master the exact 27 real-world airport vocabulary terms & grammar rules by Diego Danner.
+              Tap a stage below, then study each word. Toque numa etapa e estude cada palavra.
             </p>
           </div>
           <div className="text-right hidden sm:block">
@@ -203,7 +203,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 key={cat.name}
                 id={`cat-${cat.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
                 onClick={() => handleCategorySelect(cat.name)}
-                className={`p-3 rounded-xl text-left border transition-all relative ${
+                className={`p-3 rounded-xl text-left border-2 transition-all relative cursor-pointer hover:-translate-y-0.5 hover:shadow-lg ${
                   isSelected
                     ? 'bg-sky-950/80 border-sky-400 shadow-md shadow-sky-500/10 text-white'
                     : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 text-slate-300'
@@ -536,7 +536,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
         {/* Right Side: Category Terms List & Diego Danner Grammar Guide (4 cols) */}
         <div className="lg:col-span-4 space-y-4">
           {/* Terms in this Stage List */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+          <details className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+            <summary className="cursor-pointer text-sm font-bold text-white select-none">📋 Words in this stage — tap to open</summary>
+            <div className="space-y-3 mt-3">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h4 className="text-sm font-bold text-white">Stage Vocabulary</h4>
@@ -585,10 +587,13 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 );
               })}
             </div>
-          </div>
+            </div>
+          </details>
 
           {/* Diego Danner Grammar Box */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+          <details className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+            <summary className="cursor-pointer text-sm font-bold text-amber-400 select-none">💡 Grammar tips — tap to open</summary>
+            <div className="space-y-3 mt-3">
             <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
               <AlertCircle className="w-4 h-4" />
               <span>Essential Grammar Corner</span>
@@ -609,7 +614,8 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 </div>
               </div>
             ))}
-          </div>
+            </div>
+          </details>
         </div>
       </div>
     </div>

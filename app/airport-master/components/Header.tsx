@@ -23,20 +23,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-[72px] z-40">
-      {/* Flight Information Display System (FIDS) Ticker */}
-      <div className="bg-amber-400 text-slate-950 py-1 px-4 text-xs font-mono font-bold flex items-center justify-between overflow-hidden">
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="inline-block w-2 h-2 rounded-full bg-slate-950 animate-ping" />
-          <span>FIDS LIVE:</span>
-        </div>
-        <div className="truncate px-4">
-          <span>FLIGHT BA178 NEW YORK [CAROUSEL 4] • BELLE AIR 2216 [GATE 22 • BOARDING] • FLIGHT NZ245 [DELAYED 2:25] • ENGLISH VOCABULARY BY DIEGO DANNER • HAVE A SAFE TRIP! BON VOYAGE!</span>
-        </div>
-        <div className="text-[11px] hidden sm:block shrink-0">
-          TERMINAL 1
-        </div>
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
         {/* Brand & Flight Emblem */}
         <div className="flex items-center gap-3">
@@ -52,9 +38,6 @@ export const Header: React.FC<HeaderProps> = ({
                 Aviation Prep
               </span>
             </div>
-            <p className="text-xs text-slate-400 hidden sm:block">
-              Interactive Airport Vocab & Real-World Audio Lab
-            </p>
           </div>
         </div>
 
@@ -67,16 +50,6 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="text-[10px] opacity-90 hidden md:inline">({recentXpGain.reason})</span>
             </div>
           )}
-
-          {/* Daily Streak */}
-          <div
-            id="user-streak-badge"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-400 text-xs font-bold"
-            title={`${progress.streakDays} Day Practice Streak!`}
-          >
-            <Flame className="w-4 h-4 fill-amber-400 text-amber-500" />
-            <span>{progress.streakDays}d</span>
-          </div>
 
           {/* Level & XP Gauge */}
           <div
@@ -101,14 +74,6 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
 
-          <Link
-            href="/"
-            className="p-2 flex items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-            title="Return to Main Website"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
-
           {/* Sound Toggle */}
           <button
             id="btn-sound-toggle"
@@ -121,16 +86,6 @@ export const Header: React.FC<HeaderProps> = ({
             title={progress.soundEnabled ? 'Sound Enabled (PA Chimes & Audio)' : 'Sound Muted'}
           >
             {progress.soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-          </button>
-
-          {/* Author Credits Modal Trigger */}
-          <button
-            id="btn-credits"
-            onClick={onOpenCredits}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-            title="Curriculum & Vocabulary Credits (Diego Danner)"
-          >
-            <Info className="w-4 h-4" />
           </button>
 
           {/* User Profile Button */}
