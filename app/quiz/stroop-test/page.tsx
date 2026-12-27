@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { useWakeLock } from '@/lib/useWakeLock';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, Trophy, RotateCcw, Zap, Mic, Check, X } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -23,6 +24,7 @@ const COLORS = [
 const TOTAL_ROUNDS = 20;
 
 export default function StroopTest() {
+  useWakeLock();
   const [step, setStep] = useState<'start' | 'game' | 'results'>('start');
   const [currentWord, setCurrentWord] = useState(COLORS[0]);
   const [currentColor, setCurrentColor] = useState(COLORS[1]);

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { useWakeLock } from '@/lib/useWakeLock';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mic, MicOff, Play, RefreshCw, Calendar, ArrowLeft, Volume2, Check } from 'lucide-react';
 import { speak } from '@/lib/speak';
@@ -79,6 +80,7 @@ function Cube({ month, positionY, isCurrent }: { month: string, positionY: numbe
 }
 
 export default function MonthsOfTheYearPage() {
+  useWakeLock();
   const [started, setStarted] = useState(false);
   const [category, setCategory] = useState<keyof typeof CATEGORIES>('months');
   const ITEMS = CATEGORIES[category].items;
