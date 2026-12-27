@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { celebrate } from './celebrate';
 
 export interface QuizProgress {
   quiz_id: string;
@@ -7,6 +8,7 @@ export interface QuizProgress {
 }
 
 export const saveQuizProgress = async (progress: QuizProgress) => {
+  celebrate(); // game finished -> confetti explosion (also for guests)
   try {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return null;
