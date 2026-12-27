@@ -149,6 +149,12 @@ export default function Book({ pages, title, onWordClick, glossary, onTextChange
                   <div className="w-full h-full flex flex-col items-center justify-center p-8">
                     <p className="text-gray-400 dark:text-[#a5abbb] font-serif italic text-xl">The End</p>
                     <div className="w-16 h-1 mt-4 bg-[#d7ccc8]/30 rounded-full" />
+                    <button
+                      onClick={(e) => { e.stopPropagation(); setCurrentSheet(0); }}
+                      className="mt-8 px-6 py-3 rounded-full bg-[#6cb2ff] text-[#002442] font-bold shadow-lg shadow-[#6cb2ff]/20 hover:bg-[#58a2f0] transition-all"
+                    >
+                      ↩ Back to the beginning
+                    </button>
                   </div>
                 )}
                 {sheet.back && <Page page={sheet.back} onWordClick={onWordClick} isLeftPage={true} glossary={glossary} displayType={sheet.backType} />}
