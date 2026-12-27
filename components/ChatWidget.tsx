@@ -259,6 +259,13 @@ export default function ChatWidget() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setIsVoiceMode(true)}
+                  className="flex items-center gap-1.5 px-3 py-2 bg-[#6cb2ff] hover:bg-[#6cb2ff]/80 rounded-xl transition-colors text-white text-xs font-bold"
+                  title="Conversar por voz com Teacher Danner"
+                >
+                  <Mic className="w-4 h-4" /> Voz
+                </button>
                 <button 
                   onClick={() => setIsOpen(false)}
                   className="p-2 hover:bg-white/5 rounded-xl transition-colors text-gray-400"
