@@ -62,29 +62,15 @@ export class AudioStreamer {
       });
       console.log(`[Live] Playback AudioContext sampleRate: ${this.playbackContext.sampleRate}`);
 
-      // Mobile audio routing trick
-      this.destination = this.playbackContext.createMediaStreamDestination();
-      this.audioElement = new Audio();
-      this.audioElement.id = 'gemini-live-audio-output';
-      this.audioElement.style.display = 'none';
-      this.audioElement.setAttribute('playsinline', 'true');
-      this.audioElement.setAttribute('autoplay', 'true');
-      document.body.appendChild(this.audioElement);
-
-      this.audioElement.srcObject = this.destination.stream;
-      this.audioElement.volume = 1.0;
-      this.audioElement.play().catch(() => {});
+      // Play directly to speakers: routing through a MediaStream + <audio>
+      // element makes playback speed drift (voice pitch rises/falls).
     }
 
     if (!this.gainNode && this.playbackContext) {
       this.gainNode = this.playbackContext.createGain();
       this.gainNode.gain.value = this.volume;
 
-      if (this.destination) {
-        this.gainNode.connect(this.destination);
-      } else {
-        this.gainNode.connect(this.playbackContext.destination);
-      }
+      this.gainNode.connect(this.playbackContext.destination);
     }
 
     if (this.captureContext.state === 'suspended') {
