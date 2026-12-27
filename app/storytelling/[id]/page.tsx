@@ -64,21 +64,42 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
     <div className="min-h-screen bg-[#f4f1ea] dark:bg-[#080e1a] transition-colors duration-300">
       <Navbar />
 
-      <main className="pt-28 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-center gap-8">
-        <div className="w-full flex justify-between items-center">
+      <main className="pt-20 pb-4 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col items-center gap-3">
+        <div className="w-full flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/storytelling"
-            className="flex items-center gap-2 text-gray-600 dark:text-[#a5abbb] hover:text-[#6cb2ff] transition-colors font-medium"
+            className="flex items-center gap-1.5 text-gray-600 dark:text-[#a5abbb] hover:text-[#6cb2ff] transition-colors font-medium text-sm"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4" />
             Back to Library
           </Link>
 
-          <button
-            onClick={() => setIsGlossaryOpen(true)}
-            className="flex items-center gap-2 px-6 py-2.5 bg-[#6cb2ff] text-[#002442] font-bold rounded-xl shadow-lg shadow-[#6cb2ff]/20 hover:bg-[#58a2f0] transition-all"
-          >
-            <BookA className="w-5 h-5" />
+          <div className="text-center order-first w-full sm:order-none sm:w-auto">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-[#e5ebfc] font-headline leading-tight">
+              {story.title}
+            </h1>
+            <p className="text-xs text-gray-500 dark:text-[#a5abbb]">By {story.author}</p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={toggleRead}
+              className={`flex items-center gap-2 px-4 py-2 rounded-full shadow-sm hover:shadow-md transition-all font-bold text-sm ${isSpeaking ? 'bg-red-500 text-white' : 'bg-[#6cb2ff] text-[#002442]'}`}
+            >
+              {isSpeaking ? <Square className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              <span>{isSpeaking ? 'Stop' : '📖 Read to me'}</span>
+            </button>
+            <button
+              onClick={() => setIsGlossaryOpen(true)}
+              className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#121a28] text-gray-700 dark:text-[#e5ebfc] border border-gray-200 dark:border-[#424855]/20 font-bold rounded-full text-sm hover:shadow-md transition-all"
+            >
+              <BookA className="w-4 h-4" />
+              Glossary
+            </button>
+          </div>
+        </div>
+
+        <BookA className="w-5 h-5" />
             Open Glossary
           </button>
         </div>

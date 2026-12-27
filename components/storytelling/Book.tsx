@@ -89,7 +89,7 @@ export default function Book({ pages, title, onWordClick, glossary, onTextChange
   };
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto aspect-[1.2/1] sm:aspect-[1.5/1] md:aspect-[2/1] [perspective:2500px] flex items-center justify-center p-2 md:p-8">
+    <div className="relative w-full max-w-5xl mx-auto aspect-[1.2/1] sm:aspect-[1.5/1] md:aspect-[2/1] [perspective:2500px] flex items-center justify-center p-2" style={{ width: 'min(100%, calc((100dvh - 175px) * 1.9))' }}>
       <motion.div
         className="relative w-full h-full max-w-[96%] max-h-[96%] flex cursor-pointer"
         style={{ transformStyle: 'preserve-3d' }}
