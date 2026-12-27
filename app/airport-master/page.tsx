@@ -64,6 +64,19 @@ export default function App() {
         pendingSimulationsCount={pendingSimulations}
       />
 
+
+      {/* How to play */}
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4">
+        <p className="text-sm text-center text-gray-600 dark:text-[#a5abbb] bg-white dark:bg-[#121a28] border border-gray-200 dark:border-[#424855]/20 rounded-xl px-4 py-2.5">
+          {activeTab === 'lessons' && '📚 Toque numa categoria, ouça as palavras e marque as que já sabe. / Tap a category, listen to the words and mark the ones you know.'}
+          {activeTab === 'simulations' && '🎧 Ouça o anúncio do aeroporto e responda à pergunta. / Listen to the airport announcement and answer the question.'}
+          {activeTab === 'speed' && '⚡ Responda o mais rápido que conseguir antes do tempo acabar! / Answer as fast as you can before time runs out!'}
+          {activeTab === 'scanner' && '🧳 Veja a mala no raio-X e decida: pode embarcar ou é proibido? / Look at the X-ray bag and decide: allowed or forbidden?'}
+          {activeTab === 'vault' && '🔐 Todas as palavras do aeroporto num lugar só — ouça e revise. / All the airport words in one place — listen and review.'}
+          {activeTab === 'leaderboard' && '🏆 Seu XP e suas medalhas. O ranking dos outros é só um exemplo. / Your XP and badges. The other aviators are just an example.'}
+        </p>
+      </div>
+
       {/* Main Viewport Content */}
       <main className="flex-1 pb-16">
         {activeTab === 'lessons' && (

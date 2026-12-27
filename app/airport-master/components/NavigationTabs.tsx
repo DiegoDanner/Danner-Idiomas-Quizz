@@ -60,7 +60,7 @@ export const NavigationTabs: React.FC<NavigationTabsProps> = ({
   ];
 
   return (
-    <div className="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-[77px] z-30 overflow-x-auto scrollbar-none">
+    <div className="border-b border-slate-800 bg-slate-900/50 backdrop-blur overflow-x-auto scrollbar-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-start sm:justify-center gap-1 sm:gap-2 py-2 min-w-max">
         {tabs.map((tab) => {
           const Icon = tab.icon;

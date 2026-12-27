@@ -31,7 +31,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             <span>Competitive Aviators Leaderboard</span>
           </h2>
           <p className="text-sm text-slate-400">
-            Compete with travelers worldwide by mastering airport terminology, clearing listening simulations, and acing speed tests.
+            Example ranking to show how it works — the other aviators are fictional. Your XP and position are real!
           </p>
         </div>
 

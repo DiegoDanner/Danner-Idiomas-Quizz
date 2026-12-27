@@ -11,23 +11,15 @@ const DEFAULT_PROGRESS: UserProgress = {
   avatarSeed: '✈️',
   nationality: 'International',
   countryCode: '🌐',
-  xp: 150,
+  xp: 0,
   level: 1,
-  streakDays: 3,
+  streakDays: 0,
   lastActiveDate: new Date().toISOString().split('T')[0],
-  masteredWordIds: ['travel-agent', 'book-ticket'],
-  completedLessons: ['Planning & Booking'],
+  masteredWordIds: [],
+  completedLessons: [],
   completedSimulations: [],
   speedHighScore: 0,
-  badges: [
-    {
-      id: 'first-flight',
-      title: 'First Flight',
-      description: 'Completed your first airport lesson',
-      icon: 'Plane',
-      unlockedAt: new Date().toISOString()
-    }
-  ],
+  badges: [],
   soundEnabled: true
 };
 
