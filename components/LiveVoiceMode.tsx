@@ -309,7 +309,7 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
       startingRef.current = false;
       try {
         session.sendClientContent({
-          turns: [{ role: 'user', parts: [{ text: 'Comece agora: cumprimente em português brasileiro, bem curto (ex: 'Olá! Eu sou o Teacher Danner!'), e logo em seguida mude para o inglês e continue a conversa em inglês, devagar e simples.' }] }],
+          turns: [{ role: 'user', parts: [{ text: 'Comece agora: cumprimente em português brasileiro, bem curto (por exemplo: Olá, eu sou o Teacher Danner!), e logo em seguida mude para o inglês e continue a conversa em inglês, devagar e simples.' }] }],
           turnComplete: true,
         });
       } catch (e) { console.error('Greeting trigger failed', e); }
