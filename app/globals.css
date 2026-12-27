@@ -81,3 +81,29 @@ a,
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Airport Master adapted to the site theme (light + dark) */
+.airport-master .bg-slate-950 { background-color: #f6f8fc; }
+.airport-master .bg-slate-950\/80 { background-color: rgba(246,248,252,.9); }
+.airport-master .bg-slate-900 { background-color: #ffffff; }
+.airport-master .bg-slate-800 { background-color: #eef2f8; }
+.airport-master .bg-slate-700 { background-color: #e2e8f0; }
+.airport-master .text-slate-100, .airport-master .text-slate-200, .airport-master .text-slate-300 { color: #17233b; }
+.airport-master .text-slate-400, .airport-master .text-slate-500 { color: #5b6b82; }
+.airport-master .border-slate-800, .airport-master .border-slate-900, .airport-master .border-slate-700 { border-color: #dbe3ee; }
+.airport-master h1.text-white, .airport-master h2.text-white, .airport-master h3.text-white, .airport-master h4.text-white { color: #17233b; }
+.airport-master .hover\:text-white:hover { color: #17233b; }
+.airport-master .hover\:bg-slate-800:hover { background-color: #e2e8f0; }
+.airport-master .bg-sky-950, .airport-master .bg-sky-950\/80 { background-color: #e0f2fe; color: #075985; }
+.dark .airport-master .bg-slate-950 { background-color: #080e1a; }
+.dark .airport-master .bg-slate-950\/80 { background-color: rgba(8,14,26,.9); }
+.dark .airport-master .bg-slate-900 { background-color: #121a28; }
+.dark .airport-master .bg-slate-800 { background-color: #1a2436; }
+.dark .airport-master .bg-slate-700 { background-color: #24314a; }
+.dark .airport-master .text-slate-100, .dark .airport-master .text-slate-200, .dark .airport-master .text-slate-300 { color: #e5ebfc; }
+.dark .airport-master .text-slate-400, .dark .airport-master .text-slate-500 { color: #a5abbb; }
+.dark .airport-master .border-slate-800, .dark .airport-master .border-slate-900, .dark .airport-master .border-slate-700 { border-color: rgba(66,72,85,.35); }
+.dark .airport-master h1.text-white, .dark .airport-master h2.text-white, .dark .airport-master h3.text-white, .dark .airport-master h4.text-white { color: #ffffff; }
+.dark .airport-master .hover\:text-white:hover { color: #ffffff; }
+.dark .airport-master .hover\:bg-slate-800:hover { background-color: #1a2436; }
+.dark .airport-master .bg-sky-950, .dark .airport-master .bg-sky-950\/80 { background-color: rgba(8,47,73,.8); color: #ffffff; }

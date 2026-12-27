@@ -22,7 +22,7 @@ export const Header: React.FC<HeaderProps> = ({
   const rankInfo = calculateLevel(progress.xp);
 
   return (
-    <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40">
+    <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-[72px] z-40">
       {/* Flight Information Display System (FIDS) Ticker */}
       <div className="bg-amber-400 text-slate-950 py-1 px-4 text-xs font-mono font-bold flex items-center justify-between overflow-hidden">
         <div className="flex items-center gap-2 shrink-0">

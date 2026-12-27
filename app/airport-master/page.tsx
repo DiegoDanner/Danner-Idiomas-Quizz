@@ -17,6 +17,7 @@ import { UserProfileModal } from './components/UserProfileModal';
 import { DiegoDannerCreditsModal } from './components/DiegoDannerCreditsModal';
 import { useUserProgress } from './hooks/useUserProgress';
 import { AUDIO_SIMULATION_CHALLENGES } from './data/airportData';
+import Navbar from '@/components/Navbar';
 
 export default function App() {
   const {
@@ -44,7 +45,9 @@ export default function App() {
   const leaderboard = getLeaderboard();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans flex flex-col selection:bg-sky-500 selection:text-slate-950">
+    <>
+    <Navbar />
+    <div className="airport-master min-h-screen bg-[#f6f8fc] dark:bg-[#080e1a] text-slate-900 dark:text-[#e5ebfc] font-sans flex flex-col pt-[72px]">
       {/* Flight Control Header */}
       <Header
         progress={progress}
@@ -117,17 +120,17 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500 space-y-2">
+      <footer className="border-t border-gray-200 dark:border-[#424855]/20 py-6 text-center text-xs text-gray-500 dark:text-[#a5abbb] space-y-2">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="text-sky-400 font-bold">Airport English Master</span>
+            <span className="text-[#6cb2ff] font-bold">Airport English Master</span>
             <span>•</span>
             <span>Curriculum by Diego Danner</span>
           </div>
           <div className="flex items-center gap-4 text-[11px] text-slate-400">
             <button
               onClick={() => setIsCreditsModalOpen(true)}
-              className="hover:text-white transition-colors"
+              className="hover:text-[#6cb2ff] transition-colors"
             >
               Vocabulary Curriculum
             </button>
@@ -151,5 +154,6 @@ export default function App() {
         onClose={() => setIsCreditsModalOpen(false)}
       />
     </div>
+    </>
   );
 }
