@@ -102,6 +102,7 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
         <Book
           pages={story.pages}
           title={story.title}
+          coverImage={story.coverImage}
           onWordClick={setActiveWordId}
           glossary={story.glossary}
           onTextChange={setCurrentText}

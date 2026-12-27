@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 interface BookProps {
   pages: PageData[];
   title: string;
+  coverImage?: string;
   onWordClick: (id: string) => void;
   glossary: Record<string, GlossaryWord>;
   onTextChange?: (text: string) => void;
@@ -15,7 +16,7 @@ interface BookProps {
   onSheetChange?: (sheet: number) => void;
 }
 
-export default function Book({ pages, title, onWordClick, glossary, onTextChange, sheetRequest, onSheetChange }: BookProps) {
+export default function Book({ pages, title, coverImage, onWordClick, glossary, onTextChange, sheetRequest, onSheetChange }: BookProps) {
 
   const [currentSheet, setCurrentSheet] = useState(0);
 
@@ -129,11 +130,14 @@ export default function Book({ pages, title, onWordClick, glossary, onTextChange
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-black/5 to-transparent w-8 pointer-events-none" />
                 {sheet.isFrontCover && (
-                  <div className="w-full h-full flex items-center justify-center p-6 md:p-12">
-                    <div className="text-center border border-white/20 p-6 md:p-10 rounded-sm w-full h-full flex flex-col items-center justify-center shadow-inner relative">
-                      <div className="absolute inset-4 border border-white/10 pointer-events-none"></div>
-                      <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 text-white drop-shadow-md z-10">{title}</h1>
-                      <p className="text-lg md:text-xl font-serif italic text-white/80 z-10">By Diego Danner</p>
+                  <div className="relative w-full h-full">
+                    {coverImage && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={coverImage} alt={title} className="absolute inset-0 w-full h-full object-cover" />
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 pt-16 text-center">
+                      <h1 className="text-2xl md:text-4xl font-serif font-bold mb-2 text-white drop-shadow-md">{title}</h1>
+                      <p className="text-base md:text-lg font-serif italic text-white/85">By Diego Danner</p>
                     </div>
                   </div>
                 )}

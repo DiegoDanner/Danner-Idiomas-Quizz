@@ -1,10 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Search, Book, Frown, ArrowLeft } from 'lucide-react';
+import { Search, Frown, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import QuizCard from '@/components/QuizCard';
 import { stories } from '@/lib/stories';
 
 export default function StorytellingLibrary() {
@@ -53,18 +52,25 @@ export default function StorytellingLibrary() {
           {filteredStories.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredStories.map((story) => (
-                <QuizCard
+                <Link
                   key={story.id}
-                  title={story.title}
-                  description={story.description}
-                  icon={Book}
-                  iconColor="text-amber-500"
-                  iconBg="bg-amber-500/10"
-                  actionText="Read Story"
-                  actionColor="text-amber-500"
                   href={`/storytelling/${story.id}`}
-                  skipAuth={true}
-                />
+                  className="group block overflow-hidden rounded-2xl bg-white dark:bg-[#121a28] border border-gray-200 dark:border-[#424855]/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all select-none"
+                >
+                  <div className="relative h-64 overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={story.coverImage} alt={story.title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 pt-14">
+                      <h3 className="font-headline text-2xl font-extrabold text-white drop-shadow">{story.title}</h3>
+                    </div>
+                  </div>
+                  <div className="p-5">
+                    <p className="text-gray-600 dark:text-[#a5abbb] line-clamp-2">{story.description}</p>
+                    <span className="mt-4 inline-flex items-center gap-2 font-bold text-amber-500">
+                      Read Story <span aria-hidden>→</span>
+                    </span>
+                  </div>
+                </Link>
               ))}
             </div>
           ) : (
