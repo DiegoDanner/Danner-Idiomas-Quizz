@@ -99,27 +99,6 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
           </div>
         </div>
 
-        <BookA className="w-5 h-5" />
-            Open Glossary
-          </button>
-        </div>
-
-        <div className="text-center space-y-2 mb-4 flex flex-col items-center">
-          <button
-            onClick={toggleRead}
-            
-            className={`mb-12 flex items-center gap-2 px-10 py-3 rounded-full shadow-sm hover:shadow-md transition-all disabled:opacity-50 font-bold ${isSpeaking ? 'bg-red-500 text-white' : 'bg-[#6cb2ff] text-[#002442]'}`}
-          >
-            {isSpeaking ? <Square className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-            <span>{isSpeaking ? 'Stop reading' : '📖 Read the story to me'}</span>
-          </button>
-
-          <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-[#e5ebfc] font-headline">
-            {story.title}
-          </h1>
-          <p className="text-gray-500 dark:text-[#a5abbb]">By {story.author}</p>
-        </div>
-
         <Book
           pages={story.pages}
           title={story.title}
