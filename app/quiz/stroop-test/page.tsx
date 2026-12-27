@@ -35,7 +35,7 @@ export default function StroopTest() {
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [lastTranscript, setLastTranscript] = useState('');
   const [streak, setStreak] = useState(0);
-  const [roundTimeLeft, setRoundTimeLeft] = useState(5);
+  const [roundTimeLeft, setRoundTimeLeft] = useState(10);
   const { showAuthModal, setShowAuthModal } = useAuthAction();
   const { user } = useAuth();
   const recognitionRef = useRef<any>(null);
@@ -69,13 +69,13 @@ export default function StroopTest() {
     setCurrentWord(COLORS[wordIndex]);
     setCurrentColor(COLORS[colorIndex]);
     setIsDark(Math.random() > 0.5);
-    setRoundTimeLeft(5);
+    setRoundTimeLeft(10);
   }, []);
 
   const startGame = () => {
     setScore(0);
     setStreak(0);
-    setRoundTimeLeft(5);
+    setRoundTimeLeft(10);
     setTotalQuestions(0);
     setLastTranscript("");
     setFeedback(null);
