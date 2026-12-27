@@ -1,6 +1,7 @@
 import { LEO_COVER, LEO_PAGES } from './leos-images';
 import { JOURNEY_COVER, JOURNEY_PAGES } from './journey-images';
 import { BENTO_COVER, BENTO_PAGES } from './bento-images';
+import { TOM_COVER, TOM_PAGES } from './tom-images';
 export type GlossaryWord = {
   id: string;
   word: string;
@@ -415,6 +416,90 @@ export const stories: BookData[] = [
           { text: ' began to glow. "See?" smiled Lila. "A rainy day can be the best day of all."' },
         ],
         rawText: 'That evening, they shared sweet oranges under the big tree while fireflies began to glow. "See?" smiled Lila. "A rainy day can be the best day of all."',
+      },
+    ],
+  },
+
+  {
+    id: 'toms-first-day',
+    title: "Tom's First Day at Creamy Goodness",
+    description: "Tom starts his first job at an ice cream shop called Creamy Goodness — nervous, excited, and ready to scoop!",
+    author: 'Diego Danner',
+    coverImage: TOM_COVER,
+    glossary: {
+      hired: { id: 'hired', word: 'hired', definition: 'Given a job.', example: 'Tom just got hired at the ice cream shop.', pronunciation: '/ˈhaɪərd/' },
+      nervous: { id: 'nervous', word: 'nervous', definition: 'Worried and a little afraid.', example: 'Tom was nervous on his first day.', pronunciation: '/ˈnɜːr.vəs/' },
+      task: { id: 'task', word: 'task', definition: 'A job you have to do.', example: 'His first task was to open the shop.', pronunciation: '/tæsk/' },
+      prepare: { id: 'prepare', word: 'prepare', definition: 'To get something ready.', example: 'He had to prepare the ice cream.', pronunciation: '/prɪˈpeər/' },
+      customers: { id: 'customers', word: 'customers', definition: 'People who buy things in a shop.', example: 'He set up the tables for the customers.', pronunciation: '/ˈkʌs.tə.mərz/' },
+      equipment: { id: 'equipment', word: 'equipment', definition: 'The tools and machines you use for a job.', example: 'Tom cleaned all the equipment.', pronunciation: '/ɪˈkwɪp.mənt/' },
+      coworkers: { id: 'coworkers', word: 'coworkers', definition: 'People who work with you.', example: 'His coworkers helped him get ready.', pronunciation: '/ˈkoʊˌwɜːr.kərz/' },
+      scooped: { id: 'scooped', word: 'scooped', definition: 'Picked up with a spoon-like tool.', example: 'Tom scooped the ice cream for the customers.', pronunciation: '/skuːpt/' },
+    },
+    pages: [
+      { id: 1, imageUrl: TOM_PAGES[0], imageAlt: 'Tom walking to the ice cream shop',
+        content: [
+          { text: 'Tom just got ' },
+          { text: 'hired', isWord: true, wordId: 'hired' },
+          { text: ' at the ice cream shop. It was called Creamy Goodness, and it was only a five-minute walk from his house. Today was his first day on the job!' },
+        ],
+        rawText: 'Tom just got hired at the ice cream shop. It was called Creamy Goodness, and it was only a five-minute walk from his house. Today was his first day on the job!',
+      },
+      { id: 2, imageUrl: TOM_PAGES[1], imageAlt: 'Tom arriving early, nervous and excited',
+        content: [
+          { text: 'Tom was ' },
+          { text: 'nervous', isWord: true, wordId: 'nervous' },
+          { text: '. He was also excited! He showed up in his new uniform, and he was early. He wanted to make a good impression.' },
+        ],
+        rawText: 'Tom was nervous. He was also excited! He showed up in his new uniform, and he was early. He wanted to make a good impression.',
+      },
+      { id: 3, imageUrl: TOM_PAGES[2], imageAlt: 'Tom opening the shop',
+        content: [
+          { text: 'His first ' },
+          { text: 'task', isWord: true, wordId: 'task' },
+          { text: ' was to open the shop. Tom unlocked the door, turned on the lights, and flipped the sign. The little shop woke up with the morning sun.' },
+        ],
+        rawText: 'His first task was to open the shop. Tom unlocked the door, turned on the lights, and flipped the sign. The little shop woke up with the morning sun.',
+      },
+      { id: 4, imageUrl: TOM_PAGES[3], imageAlt: 'Tom preparing the ice cream',
+        content: [
+          { text: 'Next, he had to ' },
+          { text: 'prepare', isWord: true, wordId: 'prepare' },
+          { text: ' the ice cream. Strawberry, chocolate, mint, and mango — so many colors! Tom lined up every flavor, ready for the customers.' },
+        ],
+        rawText: 'Next, he had to prepare the ice cream. Strawberry, chocolate, mint, and mango — so many colors! Tom lined up every flavor, ready for the customers.',
+      },
+      { id: 5, imageUrl: TOM_PAGES[4], imageAlt: 'Tom setting up tables and chairs',
+        content: [
+          { text: 'Then Tom set up the tables and the chairs for the ' },
+          { text: 'customers', isWord: true, wordId: 'customers' },
+          { text: '. One, two, three, four tables — all clean, all straight, all waiting for happy families.' },
+        ],
+        rawText: 'Then Tom set up the tables and the chairs for the customers. One, two, three, four tables — all clean, all straight, all waiting for happy families.',
+      },
+      { id: 6, imageUrl: TOM_PAGES[5], imageAlt: 'Tom cleaning the equipment',
+        content: [
+          { text: 'He also had to clean all the ' },
+          { text: 'equipment', isWord: true, wordId: 'equipment' },
+          { text: '. Tom wiped the counter until it sparkled. He had to make sure everything was ready.' },
+        ],
+        rawText: 'He also had to clean all the equipment. Tom wiped the counter until it sparkled. He had to make sure everything was ready.',
+      },
+      { id: 7, imageUrl: TOM_PAGES[6], imageAlt: 'The manager and coworkers helping Tom',
+        content: [
+          { text: 'His manager helped him get ready, and his ' },
+          { text: 'coworkers', isWord: true, wordId: 'coworkers' },
+          { text: ' helped too. "You are doing great, Tom!" they said. Tom smiled. He was not alone.' },
+        ],
+        rawText: 'His manager helped him get ready, and his coworkers helped too. "You are doing great, Tom!" they said. Tom smiled. He was not alone.',
+      },
+      { id: 8, imageUrl: TOM_PAGES[7], imageAlt: 'Tom scooping ice cream as cashier',
+        content: [
+          { text: 'All day, Tom worked as a cashier and ' },
+          { text: 'scooped', isWord: true, wordId: 'scooped' },
+          { text: ' the ice cream. Scoop, smile, scoop, smile! At the end of the day, Tom knew one thing for sure: he loved his job.' },
+        ],
+        rawText: 'All day, Tom worked as a cashier and scooped the ice cream. Scoop, smile, scoop, smile! At the end of the day, Tom knew one thing for sure: he loved his job.',
       },
     ],
   },
