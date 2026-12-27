@@ -95,11 +95,20 @@ export default function Book({ pages, title, coverImage, onWordClick, glossary, 
         className="relative w-full h-full max-w-[96%] max-h-[96%] flex cursor-pointer"
         style={{ transformStyle: 'preserve-3d' }}
         animate={{
-          x: currentSheet === 0 ? '-25%' : currentSheet === sheets.length ? '25%' : '0%'
+          x: currentSheet === 0 ? '-25%' : currentSheet === sheets.length ? '25%' : '0%',
+          rotateY: currentSheet === 0 ? -14 : currentSheet === sheets.length ? 14 : 0,
+          rotateX: currentSheet === 0 || currentSheet === sheets.length ? 4 : 0,
         }}
         transition={{ duration: 0.8, ease: [0.4, 0.0, 0.2, 1] }}
         onClick={handleBookClick}
       >
+        {/* Ground shadow */}
+        <div className="absolute -bottom-6 left-[8%] right-[8%] h-10 rounded-[50%] bg-black/50 blur-2xl pointer-events-none" style={{ transform: 'translateZ(-60px)' }} />
+        {/* Page-block thickness (right + bottom edges) */}
+        <div className="absolute top-[3px] bottom-[3px] right-0 w-1/2 translate-x-[7px] rounded-r-md pointer-events-none"
+          style={{ background: 'repeating-linear-gradient(to right, #f5efe0 0 1px, #d8cfb8 1px 2px)', transform: 'translateZ(-8px)' }} />
+        <div className="absolute left-1/2 right-[2px] bottom-0 h-[7px] translate-y-[7px] rounded-b-md pointer-events-none"
+          style={{ background: 'repeating-linear-gradient(to bottom, #f5efe0 0 1px, #d8cfb8 1px 2px)', transform: 'translateZ(-8px)' }} />
         <div
           className="absolute inset-y-0 left-1/2 w-16 -ml-8 z-50 pointer-events-none"
           style={{
@@ -135,6 +144,8 @@ export default function Book({ pages, title, coverImage, onWordClick, glossary, 
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={coverImage} alt={title} className="absolute inset-0 w-full h-full object-cover" />
                     )}
+                    <div className="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-black/55 via-black/20 to-transparent pointer-events-none" />
+                    <div className="absolute inset-y-0 left-[10px] w-px bg-white/25 pointer-events-none" />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 pt-16 text-center">
                       <h1 className="text-2xl md:text-4xl font-serif font-bold mb-2 text-white drop-shadow-md">{title}</h1>
                       <p className="text-base md:text-lg font-serif italic text-white/85">By Diego Danner</p>

@@ -55,16 +55,24 @@ export default function StorytellingLibrary() {
                 <Link
                   key={story.id}
                   href={`/storytelling/${story.id}`}
-                  className="group block overflow-hidden rounded-2xl bg-white dark:bg-[#121a28] border border-gray-200 dark:border-[#424855]/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all select-none"
+                  className="group block select-none [perspective:1200px]"
                 >
-                  <div className="relative h-64 overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={story.coverImage} alt={story.title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 pt-14">
-                      <h3 className="font-headline text-2xl font-extrabold text-white drop-shadow">{story.title}</h3>
+                  <div className="relative mx-auto w-[78%] transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(-16deg)_rotateX(3deg)]">
+                    {/* pages edge */}
+                    <div className="absolute top-[4px] bottom-[4px] -right-[9px] w-[9px] rounded-r-sm" style={{ background: 'repeating-linear-gradient(to right, #f5efe0 0 1px, #cfc4a8 1px 2px)', transform: 'rotateY(28deg)', transformOrigin: 'left' }} />
+                    <div className="absolute left-[3px] right-[3px] -bottom-[7px] h-[7px] rounded-b-sm" style={{ background: 'repeating-linear-gradient(to bottom, #f5efe0 0 1px, #cfc4a8 1px 2px)' }} />
+                    <div className="relative h-72 overflow-hidden rounded-r-lg rounded-l-sm shadow-[18px_24px_36px_rgba(0,0,0,0.55)]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={story.coverImage} alt={story.title} className="w-full h-full object-cover object-top" />
+                      {/* spine */}
+                      <div className="absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
+                      <div className="absolute inset-y-0 left-[7px] w-px bg-white/30" />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-5 pt-14">
+                        <h3 className="font-headline text-2xl font-extrabold text-white drop-shadow">{story.title}</h3>
+                      </div>
                     </div>
                   </div>
-                  <div className="p-5">
+                  <div className="p-5 pt-6 text-center">
                     <p className="text-gray-600 dark:text-[#a5abbb] line-clamp-2">{story.description}</p>
                     <span className="mt-4 inline-flex items-center gap-2 font-bold text-amber-500">
                       Read Story <span aria-hidden>→</span>
