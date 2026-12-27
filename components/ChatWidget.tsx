@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, X, Send, User, Loader2, Sparkles, Mic } from 'lucide-react';
 import Image from 'next/image';
 import LiveVoiceMode from './LiveVoiceMode';
+import { supabase } from '@/lib/supabase';
 import { GoogleGenAI } from "@google/genai";
 
 interface Message {
@@ -18,6 +19,18 @@ export default function ChatWidget() {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [userAvatar, setUserAvatar] = useState<string | null>(null);
+  const [userInitial, setUserInitial] = useState('?');
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => {
+      const u = data.user;
+      if (!u) return;
+      setUserAvatar(u.user_metadata?.avatar_url || u.user_metadata?.picture || null);
+      const name = u.user_metadata?.full_name || u.email || '?';
+      setUserInitial(name.trim().charAt(0).toUpperCase());
+    }).catch(() => {});
+  }, []);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Draggable states
@@ -298,7 +311,12 @@ export default function ChatWidget() {
                       msg.role === 'user' ? 'bg-blue-500/20' : 'bg-[#0d1117]'
                     }`}>
                       {msg.role === 'user' ? (
-                        <User className="w-4 h-4 text-blue-500" />
+                        userAvatar ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={userAvatar} alt="Você" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                        ) : (
+                          <span className="text-xs font-bold text-blue-400">{userInitial}</span>
+                        )
                       ) : (
                         <div className="relative w-full h-full">
                           <Image
