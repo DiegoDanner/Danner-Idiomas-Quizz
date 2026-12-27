@@ -19,6 +19,8 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
   const [error, setError] = useState<string | null>(null);
   const [logs, setLogs] = useState<string[]>([]);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [subtitle, setSubtitle] = useState('');
+  const subtitleDoneRef = useRef(true);
   
   const audioStreamerRef = useRef<AudioStreamer | null>(null);
   const sessionRef = useRef<any>(null);
@@ -237,6 +239,8 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
           },
           temperature: 0.5,
           responseModalities: ["AUDIO"],
+          outputAudioTranscription: {},
+          inputAudioTranscription: {},
           speechConfig: {
             voiceConfig: { prebuiltVoiceConfig: { voiceName: "Puck" } },
           },
@@ -274,6 +278,15 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
                addLog(`[Live] Server message received: ${JSON.stringify(Object.keys(message))}`);
             }
 
+            const outText = (message.serverContent as any)?.outputTranscription?.text;
+            if (outText) {
+              setSubtitle(prev => subtitleDoneRef.current ? outText : prev + outText);
+              subtitleDoneRef.current = false;
+            }
+            if ((message.serverContent as any)?.turnComplete) {
+              subtitleDoneRef.current = true;
+              setIsSpeaking(false);
+            }
             if (message.serverContent?.interrupted) {
               addLog("Interrupted");
               setIsSpeaking(false);
@@ -432,13 +445,15 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className={`text-gray-500 italic ${isConnecting || isConnected ? 'animate-pulse' : ''}`}
+              className={subtitle && isConnected ? 'text-white text-base leading-relaxed' : `text-gray-500 italic ${isConnecting || isConnected ? 'animate-pulse' : ''}`}
             >
-              {isConnecting
-                ? "Connecting to Teacher Danner..."
-                : isConnected
-                  ? (isSpeaking ? "Teacher Danner is speaking..." : "Teacher Danner is listening")
-                  : "Connection lost"}
+              {subtitle && isConnected
+                ? subtitle
+                : isConnecting
+                  ? "Connecting to Teacher Danner..."
+                  : isConnected
+                    ? (isSpeaking ? "Teacher Danner is speaking..." : "Teacher Danner is listening")
+                    : "Connection lost"}
             </motion.p>
           </AnimatePresence>
         </div>
