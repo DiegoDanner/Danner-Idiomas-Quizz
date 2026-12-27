@@ -3,6 +3,7 @@ import { JOURNEY_COVER, JOURNEY_PAGES } from './journey-images';
 import { BENTO_COVER, BENTO_PAGES } from './bento-images';
 import { TOM_COVER, TOM_PAGES } from './tom-images';
 import { PIZZA_COVER, PIZZA_PAGES } from './pizza-images';
+import { LIBRARY_COVER, LIBRARY_PAGES } from './library-images';
 export type GlossaryWord = {
   id: string;
   word: string;
@@ -585,6 +586,90 @@ export const stories: BookData[] = [
           { text: ' — and very, very happy.' },
         ],
         rawText: 'Tom sat back down on the couch and ate the whole pizza. Every slice! At last, he patted his belly. He was full — and very, very happy.',
+      },
+    ],
+  },
+
+  {
+    id: 'borrowing-books',
+    title: 'Borrowing Books from the Library',
+    description: "Daniel needs books on penguins — ten of them! Good thing the library lets him borrow them all.",
+    author: 'Diego Danner',
+    coverImage: LIBRARY_COVER,
+    glossary: {
+      borrow: { id: 'borrow', word: 'borrow', definition: 'To take something for a time and give it back later.', example: 'He needs to borrow books on penguins.', pronunciation: '/ˈbɑːr.oʊ/' },
+      movies: { id: 'movies', word: 'movies', definition: 'Films you watch for fun.', example: 'The library has movies and CDs too.', pronunciation: '/ˈmuː.viz/' },
+      waste: { id: 'waste', word: 'waste', definition: 'A bad use of money or time.', example: 'He thinks books are a waste of money.', pronunciation: '/weɪst/' },
+      application: { id: 'application', word: 'application', definition: 'A form you fill out to ask for something.', example: 'He fills out the application.', pronunciation: '/ˌæp.ləˈkeɪ.ʃən/' },
+      signs: { id: 'signs', word: 'signs', definition: 'Writes his name on a document.', example: 'He signs his name at the bottom.', pronunciation: '/saɪnz/' },
+      penguins: { id: 'penguins', word: 'penguins', definition: 'Black and white birds that swim and cannot fly.', example: 'He borrows ten books on penguins.', pronunciation: '/ˈpeŋ.ɡwɪnz/' },
+      scans: { id: 'scans', word: 'scans', definition: 'Passes a book over a machine to read its code.', example: 'The librarian scans the books.', pronunciation: '/skænz/' },
+      home: { id: 'home', word: 'home', definition: 'The place where you live.', example: 'He takes the books home.', pronunciation: '/hoʊm/' },
+    },
+    pages: [
+      { id: 1, imageUrl: LIBRARY_PAGES[0], imageAlt: 'Daniel going to the library',
+        content: [
+          { text: 'Daniel goes to the library. He needs to ' },
+          { text: 'borrow', isWord: true, wordId: 'borrow' },
+          { text: ' books on penguins. Penguins, penguins, penguins — Daniel loves penguins!' },
+        ],
+        rawText: 'Daniel goes to the library. He needs to borrow books on penguins. Penguins, penguins, penguins — Daniel loves penguins!',
+      },
+      { id: 2, imageUrl: LIBRARY_PAGES[1], imageAlt: 'All types of books, movies and CDs',
+        content: [
+          { text: 'The library has all types of books. Big books, small books, funny books, and serious books. The library has ' },
+          { text: 'movies', isWord: true, wordId: 'movies' },
+          { text: ' and CDs too!' },
+        ],
+        rawText: 'The library has all types of books. Big books, small books, funny books, and serious books. The library has movies and CDs too!',
+      },
+      { id: 3, imageUrl: LIBRARY_PAGES[2], imageAlt: 'Daniel does not buy many books',
+        content: [
+          { text: 'Dan doesn\'t have books on penguins at home. He actually doesn\'t buy that many books. He thinks books are a ' },
+          { text: 'waste', isWord: true, wordId: 'waste' },
+          { text: ' of money. Why buy books when you can borrow them from the library?' },
+        ],
+        rawText: 'Dan doesn\'t have books on penguins at home. He actually doesn\'t buy that many books. He thinks books are a waste of money. Why buy books when you can borrow them from the library?',
+      },
+      { id: 4, imageUrl: LIBRARY_PAGES[3], imageAlt: 'Filling out the application',
+        content: [
+          { text: 'But first, he has to make a library card. He fills out his information on the ' },
+          { text: 'application', isWord: true, wordId: 'application' },
+          { text: '. Name, address, phone number — easy!' },
+        ],
+        rawText: 'But first, he has to make a library card. He fills out his information on the application. Name, address, phone number — easy!',
+      },
+      { id: 5, imageUrl: LIBRARY_PAGES[4], imageAlt: 'Signing his name',
+        content: [
+          { text: 'The application asks basic questions. At the end, Daniel ' },
+          { text: 'signs', isWord: true, wordId: 'signs' },
+          { text: ' his name at the bottom. "Now you are a member!" says the librarian.' },
+        ],
+        rawText: 'The application asks basic questions. At the end, Daniel signs his name at the bottom. "Now you are a member!" says the librarian.',
+      },
+      { id: 6, imageUrl: LIBRARY_PAGES[5], imageAlt: 'Ten books on penguins',
+        content: [
+          { text: 'Daniel borrows 10 books on ' },
+          { text: 'penguins', isWord: true, wordId: 'penguins' },
+          { text: '. One, two, three... ten! The pile is almost taller than him. Wobble, wobble!' },
+        ],
+        rawText: 'Daniel borrows 10 books on penguins. One, two, three... ten! The pile is almost taller than him. Wobble, wobble!',
+      },
+      { id: 7, imageUrl: LIBRARY_PAGES[6], imageAlt: 'The checkout desk',
+        content: [
+          { text: 'He goes to the checkout desk. The librarian ' },
+          { text: 'scans', isWord: true, wordId: 'scans' },
+          { text: ' the books. Beep! Beep! Beep! One by one, all ten books are his — for two whole weeks.' },
+        ],
+        rawText: 'He goes to the checkout desk. The librarian scans the books. Beep! Beep! Beep! One by one, all ten books are his — for two whole weeks.',
+      },
+      { id: 8, imageUrl: LIBRARY_PAGES[7], imageAlt: 'Reading at home',
+        content: [
+          { text: 'Daniel takes the books ' },
+          { text: 'home', isWord: true, wordId: 'home' },
+          { text: ' and reads all afternoon. In his imagination, penguins waddle around his living room. Borrowing books is the best idea ever!' },
+        ],
+        rawText: 'Daniel takes the books home and reads all afternoon. In his imagination, penguins waddle around his living room. Borrowing books is the best idea ever!',
       },
     ],
   },
