@@ -22,6 +22,8 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
   
   const audioStreamerRef = useRef<AudioStreamer | null>(null);
   const sessionRef = useRef<any>(null);
+  const sessionGenRef = useRef(0);
+  const startingRef = useRef(false);
   const wakeLockRef = useRef<any>(null);
   const isMutedRef = useRef(isMuted);
 
@@ -183,6 +185,8 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
   }, [releaseWakeLock]);
 
   const stopSession = useCallback(() => {
+    sessionGenRef.current++;
+    startingRef.current = false;
     if (sessionRef.current) {
       try {
         sessionRef.current.close();
@@ -198,6 +202,9 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
   }, [releaseWakeLock]);
 
   const startSession = useCallback(async () => {
+    if (startingRef.current || sessionRef.current) return;
+    startingRef.current = true;
+    const gen = ++sessionGenRef.current;
     const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
     if (!apiKey) {
       setError("Gemini API Key missing.");
@@ -244,6 +251,7 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
             requestWakeLock();
           },
           onmessage: (message: LiveServerMessage) => {
+            if (gen !== sessionGenRef.current) return;
             const audioData = message.data;
             // The audio data might be inside message.serverContent.modelTurn.parts depending on how @google/genai parses it for live
             // Or message.serverContent directly. Memory says:
@@ -295,8 +303,10 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
         }
       });
 
+      if (gen !== sessionGenRef.current) { try { session.close(); } catch {} return; }
       addLog("Live session connected successfully.");
       sessionRef.current = session;
+      startingRef.current = false;
       try {
         session.sendClientContent({
           turns: [{ role: 'user', parts: [{ text: 'Hello! Please greet me briefly as Teacher Danner and start our English practice.' }] }],
@@ -306,6 +316,7 @@ export default function LiveVoiceMode({ onClose }: LiveVoiceModeProps) {
     } catch (err: any) {
       addLog(`Connection Failed: ${err.message}`);
       console.error("LiveVoiceMode connection catch block:", err);
+      startingRef.current = false;
       setError(`Failed to connect: ${err.message}`);
       setIsConnecting(false);
     }
