@@ -280,10 +280,7 @@ export default function ChatWidget() {
                       <button onClick={() => setIsVoiceMode(true)} className="w-full py-4 bg-[#6cb2ff] hover:bg-[#6cb2ff]/80 text-white rounded-2xl font-bold text-base shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2">
                         <Mic className="w-5 h-5" /> Conversar por voz
                       </button>
-                      <button onClick={() => inputRef.current?.focus()} className="w-full py-4 bg-white/5 hover:bg-white/10 border-2 border-gray-700 text-white rounded-2xl font-bold text-base active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                        <MessageCircle className="w-5 h-5" /> Escrever mensagem
-                      </button>
-                      <p className="text-gray-500 text-xs">Toque em uma opção para começar 👆</p>
+                      <p className="text-gray-500 text-xs">ou escreva sua pergunta aqui embaixo 👇</p>
                     </div>
                   </div>
                 </div>
@@ -345,7 +342,7 @@ export default function ChatWidget() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                    placeholder="Ask Teacher Danner..."
+                    placeholder="Escreva sua pergunta aqui..."
                     className="w-full bg-[#0d1117] border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#6cb2ff] transition-colors"
                   />
                 </div>
