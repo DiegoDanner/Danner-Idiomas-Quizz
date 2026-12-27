@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, use, useEffect } from 'react';
-import { speakLong, stopSpeaking } from '@/lib/speak';
+import { useState, use, useEffect, useRef, useCallback } from 'react';
+import { speakExpressive, stopSpeaking } from '@/lib/speak';
 import { BookA, ArrowLeft, Play, Square, Volume2 } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -19,16 +19,42 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
   const [isGlossaryOpen, setIsGlossaryOpen] = useState(false);
   const [currentText, setCurrentText] = useState('');
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [sheetRequest, setSheetRequest] = useState<{ sheet: number; nonce: number } | null>(null);
+  const readingRef = useRef(false);
+
+  const readPage = useCallback((pageIndex: number) => {
+    if (!story || !readingRef.current) return;
+    if (pageIndex >= story.pages.length) {
+      readingRef.current = false;
+      setIsSpeaking(false);
+      setSheetRequest({ sheet: story.pages.length + 1, nonce: Date.now() });
+      return;
+    }
+    setSheetRequest({ sheet: pageIndex + 1, nonce: Date.now() });
+    // Give the page a moment to turn before starting to read it.
+    setTimeout(() => {
+      if (!readingRef.current) return;
+      speakExpressive(story.pages[pageIndex].rawText, () => {
+        if (!readingRef.current) return;
+        setTimeout(() => readPage(pageIndex + 1), 900);
+      });
+    }, 1000);
+  }, [story]);
+
   const toggleRead = () => {
-    if (isSpeaking) { stopSpeaking(); setIsSpeaking(false); return; }
-    if (!currentText) return;
+    if (isSpeaking) {
+      readingRef.current = false;
+      stopSpeaking();
+      setIsSpeaking(false);
+      return;
+    }
+    if (!story) return;
+    readingRef.current = true;
     setIsSpeaking(true);
-    speakLong(currentText, () => setIsSpeaking(false));
+    readPage(0);
   };
 
-  // Stop reading when the page changes or the student leaves.
-  useEffect(() => { stopSpeaking(); setIsSpeaking(false); }, [currentText]);
-  useEffect(() => () => stopSpeaking(), []);
+  useEffect(() => () => { readingRef.current = false; stopSpeaking(); }, []);
 
   if (!story) {
     return notFound();
@@ -60,11 +86,11 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
         <div className="text-center space-y-2 mb-4 flex flex-col items-center">
           <button
             onClick={toggleRead}
-            disabled={!currentText}
+            
             className={`mb-12 flex items-center gap-2 px-10 py-3 rounded-full shadow-sm hover:shadow-md transition-all disabled:opacity-50 font-bold ${isSpeaking ? 'bg-red-500 text-white' : 'bg-[#6cb2ff] text-[#002442]'}`}
           >
             {isSpeaking ? <Square className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-            <span>{isSpeaking ? 'Stop reading' : '🔊 Listen to this page'}</span>
+            <span>{isSpeaking ? 'Stop reading' : '📖 Read the story to me'}</span>
           </button>
 
           <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-[#e5ebfc] font-headline">
@@ -79,6 +105,7 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
           onWordClick={setActiveWordId}
           glossary={story.glossary}
           onTextChange={setCurrentText}
+          sheetRequest={sheetRequest}
         />
 
         <WordModal

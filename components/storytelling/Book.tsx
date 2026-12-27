@@ -11,9 +11,11 @@ interface BookProps {
   onWordClick: (id: string) => void;
   glossary: Record<string, GlossaryWord>;
   onTextChange?: (text: string) => void;
+  sheetRequest?: { sheet: number; nonce: number } | null;
+  onSheetChange?: (sheet: number) => void;
 }
 
-export default function Book({ pages, title, onWordClick, glossary, onTextChange }: BookProps) {
+export default function Book({ pages, title, onWordClick, glossary, onTextChange, sheetRequest, onSheetChange }: BookProps) {
 
   const [currentSheet, setCurrentSheet] = useState(0);
 
@@ -54,6 +56,13 @@ export default function Book({ pages, title, onWordClick, glossary, onTextChange
       }
     }
   }, [currentSheet, pages, onTextChange, sheets.length]);
+
+  useEffect(() => {
+    if (sheetRequest) setCurrentSheet(Math.max(0, Math.min(sheetRequest.sheet, sheets.length)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sheetRequest?.nonce]);
+
+  useEffect(() => { onSheetChange?.(currentSheet); }, [currentSheet, onSheetChange]);
 
   const turnNext = () => {
     if (currentSheet < sheets.length) {
