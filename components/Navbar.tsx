@@ -33,7 +33,13 @@ export default function Navbar() {
     <header className="fixed top-0 z-50 w-full bg-white/80 dark:bg-[#080e1a]/80 backdrop-blur-xl border-b border-[#424855]/15 shadow-2xl shadow-black/40 transition-colors duration-300">
       <nav className="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto font-headline tracking-tight">
         <div className="flex items-center gap-8">
-          <Link href="/" className="text-2xl font-bold text-[#6cb2ff]">Danner Idiomas</Link>
+          <div>
+            <div className="flex items-baseline gap-3 flex-wrap">
+              <Link href="/" className="text-2xl font-bold text-[#6cb2ff]">Danner Idiomas</Link>
+              <span className="hidden sm:inline text-base font-extrabold text-gray-900 dark:text-[#e5ebfc]">Knowledge <span className="text-[#6cb2ff]">Quizzes</span></span>
+            </div>
+            <p className="hidden md:block text-[11px] text-[#a5abbb] -mt-0.5">Challenge your skills with our interactive modules.</p>
+          </div>
           <div className="flex items-center gap-6">
             {pathname !== '/' && (
               <Link className="flex items-center gap-1 text-[#a5abbb] hover:text-[#6cb2ff] transition-colors" href="/">

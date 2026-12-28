@@ -263,16 +263,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 pb-20 px-6 max-w-7xl mx-auto">
-        {/* Hero Section */}
-        <header className="mb-12">
-          <h1 className="font-headline text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-gray-900 dark:text-[#e5ebfc]">
-            Knowledge <span className="text-[#6cb2ff]">Quizzes</span>
-          </h1>
-          <p className="text-gray-600 dark:text-[#a5abbb] max-w-2xl text-lg">
-            Challenge your skills with our interactive modules. Each quiz is designed to accelerate your fluency through immersive practice.
-          </p>
-        </header>
+      <main className="pt-24 pb-20 px-6 max-w-7xl mx-auto">
 
         <LearningPath />
 
