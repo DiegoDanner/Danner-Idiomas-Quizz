@@ -50,6 +50,7 @@ export default function LearningPath() {
   const [open, setOpen] = useState(false);
   const [openUnit, setOpenUnit] = useState<number|null>(null);
   const toggle=(v:boolean)=>{ setOpen(v); };
+  useEffect(()=>{ if(sessionStorage.getItem('return_to_path')==='1'){ sessionStorage.removeItem('return_to_path'); setOpen(true); } },[]);
   useEffect(() => {
     getUserProgress().then((rows: any[]) => setDone(new Set(rows.map(r => r.quiz_id))));
   }, []);
@@ -85,7 +86,7 @@ export default function LearningPath() {
               return (
                 <div key={step.title} className="flex flex-col items-center" style={{ transform: `translateX(${OFFSETS[i % OFFSETS.length]}px)` }}>
                   {isCurrent && <div className="mb-1 px-3 py-1 rounded-xl bg-white dark:bg-[#121a28] border-2 font-headline font-bold text-sm animate-bounce" style={{ borderColor: unit.color, color: unit.color }}>START · COMECE AQUI</div>}
-                  <Link href={step.href} aria-label={step.title} className="group relative block" onClick={()=>{ if(!step.quizId) markVisited(step.href); }}>
+                  <Link href={step.href} aria-label={step.title} className="group relative block" onClick={()=>{ sessionStorage.setItem('return_to_path','1'); if(!step.quizId) markVisited(step.href); }}>
                     <span className="flex items-center justify-center w-[72px] h-[72px] rounded-full text-3xl shadow-[0_6px_0_rgba(0,0,0,0.25)] active:translate-y-1 active:shadow-none transition-transform"
                       style={{ backgroundColor: isDone ? 'rgba(255,200,0,0.15)' : locked ? 'rgba(66,72,85,0.15)' : unit.color + '26', border: `2px solid ${isDone ? '#ffc800' : locked ? '#424855' : unit.color}`, opacity: locked ? 0.55 : 1 }}>
                       {isDone ? <Check className="w-9 h-9 text-[#ffc800]" strokeWidth={3.5} /> : locked ? <Lock className="w-7 h-7 text-gray-400 dark:text-[#a5abbb]" /> : <span>{step.emoji}</span>}
