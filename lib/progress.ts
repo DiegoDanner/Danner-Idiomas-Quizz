@@ -57,3 +57,26 @@ export const getUserProgress = async () => {
     return [];
   }
 };
+
+// Single source of truth for progress numbers (home + profile must agree).
+export interface ProgressStats { totalQuizzes: number; averageScore: number; dailyStreak: number; }
+export function computeProgressStats(records: Array<{score:number;total_questions:number;completed_at?:string}>): ProgressStats {
+  const totalQuizzes = records.length;
+  const totalCorrect = records.reduce((a,r)=>a+(r.score||0),0);
+  const totalQuestions = records.reduce((a,r)=>a+(r.total_questions||0),0);
+  const averageScore = totalQuestions>0 ? Math.round((totalCorrect/totalQuestions)*100) : 0;
+  // Real streak: consecutive local calendar days with at least one completion,
+  // counting back from today (or yesterday, so it doesn't reset before today's practice).
+  const days = new Set<string>();
+  for (const r of records) {
+    if (!r.completed_at) continue;
+    const d = new Date(r.completed_at);
+    if (!isNaN(d.getTime())) days.add(`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`);
+  }
+  let dailyStreak = 0;
+  const cursor = new Date(); cursor.setHours(0,0,0,0);
+  const key = (d:Date)=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  if (!days.has(key(cursor))) cursor.setDate(cursor.getDate()-1); // allow yesterday as start
+  while (days.has(key(cursor))) { dailyStreak++; cursor.setDate(cursor.getDate()-1); }
+  return { totalQuizzes, averageScore, dailyStreak };
+}

@@ -4,7 +4,7 @@ import { TrendingUp, BarChart3, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getUserProgress } from '@/lib/progress';
+import { getUserProgress, computeProgressStats } from '@/lib/progress';
 import { useAuth } from '@/context/AuthContext';
 
 export default function ProgressSection() {
@@ -26,12 +26,7 @@ export default function ProgressSection() {
     }
   }, [user, authLoading]);
 
-  const totalQuizzes = progressData.length;
-  const averageScore = totalQuizzes > 0 
-    ? Math.round((progressData.reduce((acc, curr) => acc + (curr.score / curr.total_questions), 0) / totalQuizzes) * 100)
-    : 0;
-  
-  const dailyStreak = totalQuizzes > 0 ? Math.min(30, totalQuizzes) : 0; // Simplified streak logic
+  const { totalQuizzes, averageScore, dailyStreak } = computeProgressStats(progressData);
 
   if (loading) {
     return (
@@ -106,12 +101,12 @@ export default function ProgressSection() {
             <div className="space-y-2">
               <div className="flex justify-between text-sm">
                 <span className="text-gray-600 dark:text-[#a5abbb]">Learning Momentum</span>
-                <span className="text-[#bd9dff] font-bold">{dailyStreak} Days</span>
+                <span className="text-[#bd9dff] font-bold">{dailyStreak} {dailyStreak === 1 ? 'Day' : 'Days'}</span>
               </div>
               <div className="h-2 bg-gray-200 dark:bg-[#1d2636] rounded-full overflow-hidden">
                 <motion.div 
                   initial={{ width: 0 }}
-                  animate={{ width: `${(dailyStreak / 30) * 100}%` }}
+                  animate={{ width: `${Math.min(100, (dailyStreak / 30) * 100)}%` }}
                   transition={{ duration: 1, ease: 'easeOut' }}
                   className="h-full bg-[#bd9dff] rounded-full" 
                 />
