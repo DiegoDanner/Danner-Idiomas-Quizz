@@ -23,6 +23,7 @@ import {
 import Navbar from '@/components/Navbar';
 import QuizCard from '@/components/QuizCard';
 import ProgressSection from '@/components/ProgressSection';
+import LearningPath from '@/components/LearningPath';
 
 const QUIZZES = [
   {
@@ -272,6 +273,8 @@ export default function Home() {
             Challenge your skills with our interactive modules. Each quiz is designed to accelerate your fluency through immersive practice.
           </p>
         </header>
+
+        <LearningPath />
 
         {/* Search Bar */}
         <div className="mb-10 max-w-2xl relative">
