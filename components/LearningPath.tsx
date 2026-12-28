@@ -44,15 +44,18 @@ const OFFSETS = [0, 56, 84, 56, 0, -56, -84, -56];
 
 export default function LearningPath() {
   const [done, setDone] = useState<Set<string>>(new Set());
+  const [visited, setVisited] = useState<Set<string>>(new Set());
+  useEffect(()=>{ try{ setVisited(new Set(JSON.parse(localStorage.getItem('learning_path_visited')||'[]'))); }catch{} },[]);
+  const markVisited=(href:string)=>{ setVisited(prev=>{ const n=new Set(prev); n.add(href); localStorage.setItem('learning_path_visited', JSON.stringify([...n])); return n; }); };
   const [open, setOpen] = useState(false);
   const [openUnit, setOpenUnit] = useState<number|null>(null);
-  useEffect(()=>{ if(localStorage.getItem('learning_path_open')==='1') setOpen(true); },[]);
-  const toggle=(v:boolean)=>{ setOpen(v); localStorage.setItem('learning_path_open', v?'1':'0'); };
+  const toggle=(v:boolean)=>{ setOpen(v); };
   useEffect(() => {
     getUserProgress().then((rows: any[]) => setDone(new Set(rows.map(r => r.quiz_id))));
   }, []);
   const flat = UNITS.flatMap(u => u.steps);
-  const currentIdx = flat.findIndex(s => !s.quizId || !done.has(s.quizId));
+  const isStepDone = (s: Step) => s.quizId ? done.has(s.quizId) : visited.has(s.href);
+  const currentIdx = flat.findIndex(s => !isStepDone(s));
   let idx = -1;
   const currentUnit = (()=>{ let n=0; for(let u=0;u<UNITS.length;u++){ for(const st of UNITS[u].steps){ if(n===currentIdx) return u; n++; } } return UNITS.length-1; })();
   const shownUnit = openUnit ?? currentUnit;
@@ -76,13 +79,13 @@ export default function LearningPath() {
             {unit.steps.map(step => {
               idx++;
               const i = idx;
-              const isDone = !!step.quizId && done.has(step.quizId);
+              const isDone = isStepDone(step);
               const isCurrent = i === currentIdx;
               const locked = !isDone && !isCurrent && i > currentIdx;
               return (
                 <div key={step.title} className="flex flex-col items-center" style={{ transform: `translateX(${OFFSETS[i % OFFSETS.length]}px)` }}>
                   {isCurrent && <div className="mb-1 px-3 py-1 rounded-xl bg-white dark:bg-[#121a28] border-2 font-headline font-bold text-sm animate-bounce" style={{ borderColor: unit.color, color: unit.color }}>START · COMECE AQUI</div>}
-                  <Link href={step.href} aria-label={step.title} className="group relative block">
+                  <Link href={step.href} aria-label={step.title} className="group relative block" onClick={()=>{ if(!step.quizId) markVisited(step.href); }}>
                     <span className="flex items-center justify-center w-[72px] h-[72px] rounded-full text-3xl shadow-[0_6px_0_rgba(0,0,0,0.25)] active:translate-y-1 active:shadow-none transition-transform"
                       style={{ backgroundColor: isDone ? 'rgba(255,200,0,0.15)' : locked ? 'rgba(66,72,85,0.15)' : unit.color + '26', border: `2px solid ${isDone ? '#ffc800' : locked ? '#424855' : unit.color}`, opacity: locked ? 0.55 : 1 }}>
                       {isDone ? <Check className="w-9 h-9 text-[#ffc800]" strokeWidth={3.5} /> : locked ? <Lock className="w-7 h-7 text-gray-400 dark:text-[#a5abbb]" /> : <span>{step.emoji}</span>}
