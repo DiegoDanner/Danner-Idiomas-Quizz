@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
-import { getUserProgress, computeProgressStats } from '@/lib/progress';
+import { getUserProgress, computeProgressStats, resetUserProgress } from '@/lib/progress';
 import Navbar from '@/components/Navbar';
-import { Trophy, Calendar, CheckCircle, User as UserIcon, Loader2, Mail } from 'lucide-react';
+import { Trophy, Calendar, CheckCircle, User as UserIcon, Loader2, Mail, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -30,6 +30,9 @@ export default function ProfilePage() {
   const { user, loading } = useAuth();
   const [progress, setProgress] = useState<ProgressRecord[]>([]);
   const [fetching, setFetching] = useState(true);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [resetError, setResetError] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -51,6 +54,15 @@ export default function ProfilePage() {
   if (!user) return null;
 
   const { totalQuizzes, averageScore, dailyStreak } = computeProgressStats(progress);
+
+
+  const handleResetProgress = async () => {
+    setResetting(true); setResetError(false);
+    const ok = await resetUserProgress();
+    setResetting(false);
+    if (ok) { setProgress([]); setConfirmReset(false); }
+    else setResetError(true);
+  };
 
   const handleEmailTeacher = () => {
     const studentName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Student';
@@ -131,6 +143,33 @@ export default function ProfilePage() {
                   <Mail className="w-4 h-4" />
                   Email Result to Teacher
                 </button>
+              )}
+
+              {progress.length > 0 && !confirmReset && (
+                <button
+                  onClick={() => setConfirmReset(true)}
+                  className="w-full mt-3 bg-transparent hover:bg-red-500/10 text-red-500 border border-red-500/30 transition-colors py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-sm"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  Reset my progress
+                </button>
+              )}
+              {confirmReset && (
+                <div className="mt-3 p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-center">
+                  <p className="text-sm font-bold text-red-500 mb-1">Delete all your progress?</p>
+                  <p className="text-xs text-gray-600 dark:text-[#a5abbb] mb-3">Quizzes, average score and day streak go back to zero. This cannot be undone.</p>
+                  <div className="flex gap-2">
+                    <button onClick={() => setConfirmReset(false)} disabled={resetting}
+                      className="flex-1 py-2 rounded-lg font-bold text-sm bg-gray-100 dark:bg-[#1d2636] text-gray-900 dark:text-[#e5ebfc]">
+                      Keep it
+                    </button>
+                    <button onClick={handleResetProgress} disabled={resetting}
+                      className="flex-1 py-2 rounded-lg font-bold text-sm bg-red-500 text-white disabled:opacity-50">
+                      {resetting ? 'Deleting…' : 'Yes, reset'}
+                    </button>
+                  </div>
+                  {resetError && <p className="text-xs text-red-500 mt-2">Could not delete. Please try again.</p>}
+                </div>
               )}
             </div>
           </motion.div>

@@ -80,3 +80,14 @@ export function computeProgressStats(records: Array<{score:number;total_question
   while (days.has(key(cursor))) { dailyStreak++; cursor.setDate(cursor.getDate()-1); }
   return { totalQuizzes, averageScore, dailyStreak };
 }
+
+// Delete ALL progress records of the signed-in user (reset progress).
+export const resetUserProgress = async (): Promise<boolean> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return false;
+    const { error } = await supabase.from('user_progress').delete().eq('user_id', user.id);
+    if (error) { console.error('Error resetting progress:', error.message); return false; }
+    return true;
+  } catch { return false; }
+};
