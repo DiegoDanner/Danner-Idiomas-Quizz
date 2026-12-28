@@ -45,6 +45,7 @@ const OFFSETS = [0, 56, 84, 56, 0, -56, -84, -56];
 export default function LearningPath() {
   const [done, setDone] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState(false);
+  const [openUnit, setOpenUnit] = useState<number|null>(null);
   useEffect(()=>{ if(localStorage.getItem('learning_path_open')==='1') setOpen(true); },[]);
   const toggle=(v:boolean)=>{ setOpen(v); localStorage.setItem('learning_path_open', v?'1':'0'); };
   useEffect(() => {
@@ -53,6 +54,8 @@ export default function LearningPath() {
   const flat = UNITS.flatMap(u => u.steps);
   const currentIdx = flat.findIndex(s => !s.quizId || !done.has(s.quizId));
   let idx = -1;
+  const currentUnit = (()=>{ let n=0; for(let u=0;u<UNITS.length;u++){ for(const st of UNITS[u].steps){ if(n===currentIdx) return u; n++; } } return UNITS.length-1; })();
+  const shownUnit = openUnit ?? currentUnit;
   if (!open) return (
     <section className="mb-12 rounded-2xl p-6 border border-[#6cb2ff]/30 bg-gradient-to-br from-[#123a6b]/10 to-transparent dark:from-[#123a6b]/60 dark:to-[#0e2a4d]/40">
       <h2 className="font-headline text-2xl font-extrabold text-gray-900 dark:text-[#e5ebfc]">🗺️ New here? Start here!</h2>
@@ -66,10 +69,10 @@ export default function LearningPath() {
         <h2 className="font-headline text-3xl font-extrabold text-gray-900 dark:text-[#e5ebfc]">🗺️ Your Learning Path</h2>
         <p className="text-gray-600 dark:text-[#a5abbb] mt-2">Follow the path — one step at a time.<br/>Siga a trilha, um passo de cada vez. 👇</p>
       </div>
-      {UNITS.map(unit => (
+      {UNITS.map((unit, ui) => (
         <div key={unit.name} className="mt-8">
-          <div className="rounded-2xl px-5 py-3 font-headline font-bold text-center border bg-gray-50 dark:bg-[#121a28] text-gray-900 dark:text-[#e5ebfc]" style={{ borderColor: unit.color + '66', boxShadow: `inset 0 0 0 1px ${unit.color}22` }}>{unit.name}</div>
-          <div className="flex flex-col items-center py-6 gap-2">
+          <button onClick={()=>setOpenUnit(ui)} className="w-full rounded-2xl px-5 py-3 font-headline font-bold text-center border bg-gray-50 dark:bg-[#121a28] text-gray-900 dark:text-[#e5ebfc]" style={{ borderColor: unit.color + '66', boxShadow: `inset 0 0 0 1px ${unit.color}22`, opacity: ui===shownUnit?1:0.8 }}>{unit.name} <span style={{color:unit.color}}>{ui===shownUnit?'▴':'▾'}</span></button>
+          <div className={ui===shownUnit ? "flex flex-col items-center py-6 gap-2" : "hidden"}>
             {unit.steps.map(step => {
               idx++;
               const i = idx;
