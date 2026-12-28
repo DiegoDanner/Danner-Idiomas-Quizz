@@ -86,8 +86,10 @@ export const resetUserProgress = async (): Promise<boolean> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return false;
-    const { error } = await supabase.from('user_progress').delete().eq('user_id', user.id);
+    const { data, error } = await supabase.from('user_progress').delete().eq('user_id', user.id).select('id');
     if (error) { console.error('Error resetting progress:', error.message); return false; }
+    // RLS can silently block a delete (no error, 0 rows) - verify rows were removed.
+    if (!data || data.length === 0) { console.error('Reset deleted 0 rows (delete permission blocked?)'); return false; }
     return true;
   } catch { return false; }
 };
