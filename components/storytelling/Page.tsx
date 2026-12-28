@@ -11,9 +11,10 @@ interface PageProps {
   isLeftPage?: boolean;
   glossary: Record<string, GlossaryWord>;
   displayType?: 'image' | 'text';
+  highlightChar?: number | null;
 }
 
-export default function Page({ page, onWordClick, isLeftPage, glossary, displayType }: PageProps) {
+export default function Page({ page, onWordClick, isLeftPage, glossary, displayType, highlightChar }: PageProps) {
   const isImageOnly = displayType === 'image';
   const boxRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -67,14 +68,20 @@ export default function Page({ page, onWordClick, isLeftPage, glossary, displayT
               className="w-full leading-[1.55] font-serif text-gray-800 dark:text-[#e5ebfc]"
               style={{ fontSize: 20 }}
             >
-              {page.content.map((segment: any, idx: number) => (
-                <InteractiveWord
-                  key={idx}
-                  word={segment.text}
-                  glossaryKey={segment.wordId}
-                  onWordClick={onWordClick}
-                />
-              ))}
+              {(() => {
+                let offset = 0;
+                return page.content.flatMap((segment: any, idx: number) => {
+                  if (segment.wordId) {
+                    const start = offset; offset += segment.text.length;
+                    return [<InteractiveWord key={idx} word={segment.text} glossaryKey={segment.wordId} onWordClick={onWordClick} highlighted={highlightChar != null && highlightChar >= start && highlightChar < start + segment.text.length} />];
+                  }
+                  return segment.text.split(/(\s+)/).map((tok: string, j: number) => {
+                    const start = offset; offset += tok.length;
+                    if (!tok.trim()) return <span key={`${idx}-${j}`}>{tok}</span>;
+                    return <InteractiveWord key={`${idx}-${j}`} word={tok} onWordClick={onWordClick} highlighted={highlightChar != null && highlightChar >= start && highlightChar < start + tok.length} />;
+                  });
+                });
+              })()}
             </div>
           </div>
           <div className={`absolute bottom-4 ${isLeftPage ? 'left-6' : 'right-6'} text-gray-400 font-serif text-sm`}>

@@ -21,6 +21,7 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [sheetRequest, setSheetRequest] = useState<{ sheet: number; nonce: number } | null>(null);
   const readingRef = useRef(false);
+  const [highlight, setHighlight] = useState<{ pageIndex: number; char: number } | null>(null);
 
   const readPage = useCallback((pageIndex: number) => {
     if (!story || !readingRef.current) return;
@@ -35,9 +36,10 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
     setTimeout(() => {
       if (!readingRef.current) return;
       speakExpressive(story.pages[pageIndex].rawText, () => {
+        setHighlight(null);
         if (!readingRef.current) return;
         setTimeout(() => readPage(pageIndex + 1), 900);
-      });
+      }, (char) => { if (readingRef.current) setHighlight({ pageIndex, char }); });
     }, 1000);
   }, [story]);
 
@@ -46,6 +48,7 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
       readingRef.current = false;
       stopSpeaking();
       setIsSpeaking(false);
+      setHighlight(null);
       return;
     }
     if (!story) return;
@@ -107,6 +110,7 @@ export default function StoryPage({ params }: { params: Promise<{ id: string }> 
           glossary={story.glossary}
           onTextChange={setCurrentText}
           sheetRequest={sheetRequest}
+          highlight={highlight}
         />
 
         <WordModal

@@ -14,9 +14,10 @@ interface BookProps {
   onTextChange?: (text: string) => void;
   sheetRequest?: { sheet: number; nonce: number } | null;
   onSheetChange?: (sheet: number) => void;
+  highlight?: { pageIndex: number; char: number } | null;
 }
 
-export default function Book({ pages, title, coverImage, onWordClick, glossary, onTextChange, sheetRequest, onSheetChange }: BookProps) {
+export default function Book({ pages, title, coverImage, onWordClick, glossary, onTextChange, sheetRequest, onSheetChange, highlight }: BookProps) {
 
   const [currentSheet, setCurrentSheet] = useState(0);
 
@@ -152,7 +153,7 @@ export default function Book({ pages, title, coverImage, onWordClick, glossary, 
                     </div>
                   </div>
                 )}
-                {sheet.front && <Page page={sheet.front} onWordClick={onWordClick} isLeftPage={false} glossary={glossary} displayType={sheet.frontType} />}
+                {sheet.front && <Page page={sheet.front} onWordClick={onWordClick} isLeftPage={false} glossary={glossary} displayType={sheet.frontType} highlightChar={highlight && pages[highlight.pageIndex]?.id === sheet.front.id ? highlight.char : null} />}
               </div>
 
               <div

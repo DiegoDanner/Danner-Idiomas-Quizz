@@ -69,17 +69,20 @@ export function stopSpeaking() {
 // Expressive story reading: vary pitch/rate by sentence type, like a
 // person reading aloud — questions rise, exclamations get energy,
 // dialogue gets a slightly different voice, ellipses slow down.
-export function speakExpressive(text: string, onDone?: () => void) {
+export function speakExpressive(text: string, onDone?: () => void, onWord?: (charIndex: number) => void) {
   if (typeof window === 'undefined' || !window.speechSynthesis) { onDone?.(); return; }
   const session = ++longSession;
-  const parts = text.replace(/\s+/g, ' ').match(/[^.!?…]+[.!?…]+["”']?|[^.!?…]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [];
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  const parts: { text: string; start: number }[] = [];
+  { const re = /[^.!?…]+[.!?…]+["”']?|[^.!?…]+$/g; let m: RegExpExecArray | null;
+    while ((m = re.exec(normalized))) { const t = m[0].trim(); if (t) parts.push({ text: t, start: normalized.indexOf(t, m.index) }); } }
   if (!parts.length) { onDone?.(); return; }
   window.speechSynthesis.cancel();
   let i = 0;
   const next = () => {
     if (session !== longSession) return;
     if (i >= parts.length) { onDone?.(); return; }
-    const sentence = parts[i++];
+    const part = parts[i++]; const sentence = part.text;
     const utterance = new SpeechSynthesisUtterance(sentence.replace(/["“”]/g, ''));
     utterance.lang = 'en-US';
     const voice = pickVoice();
@@ -90,8 +93,18 @@ export function speakExpressive(text: string, onDone?: () => void) {
     else if (sentence.includes('…') || sentence.includes('...')) { utterance.rate = 0.8; utterance.pitch = 0.9; }
     else if (isDialogue) { utterance.rate = 0.95; utterance.pitch = 1.15; }
     else { utterance.rate = 0.92; utterance.pitch = 1.0; }
-    utterance.onend = () => setTimeout(next, sentence.includes('!') || sentence.includes('?') ? 450 : 300);
-    utterance.onerror = next;
+    // Word highlight: boundary events when the voice provides them,
+    // otherwise estimate by elapsed time (~13 chars/sec at rate 1).
+    let boundarySeen = false;
+    const t0 = Date.now();
+    const timer = onWord ? setInterval(() => {
+      if (boundarySeen || session !== longSession) return;
+      const chars = Math.floor(((Date.now() - t0) / 1000) * 13 * utterance.rate);
+      onWord(part.start + Math.min(chars, sentence.length - 1));
+    }, 120) : null;
+    utterance.onboundary = (e: any) => { if (typeof e.charIndex === 'number') { boundarySeen = true; onWord?.(part.start + e.charIndex); } };
+    utterance.onend = () => { if (timer) clearInterval(timer); setTimeout(next, sentence.includes('!') || sentence.includes('?') ? 450 : 300); };
+    utterance.onerror = () => { if (timer) clearInterval(timer); next(); };
     window.speechSynthesis.speak(utterance);
     window.speechSynthesis.resume();
   };
