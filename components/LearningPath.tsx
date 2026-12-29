@@ -62,10 +62,10 @@ export default function LearningPath() {
   const currentUnit = (()=>{ let n=0; for(let u=0;u<UNITS.length;u++){ for(const st of UNITS[u].steps){ if(n===currentIdx) return u; n++; } } return UNITS.length-1; })();
   const shownUnit = openUnit ?? currentUnit;
   if (!open) return (
-    <section className="mb-12 rounded-2xl p-6 border border-[#6cb2ff]/30 bg-gradient-to-br from-[#123a6b]/10 to-transparent dark:from-[#123a6b]/60 dark:to-[#0e2a4d]/40">
-      <h2 className="font-headline text-2xl font-extrabold text-gray-900 dark:text-[#e5ebfc]">🗺️ New here? Start here!</h2>
-      <p className="text-gray-600 dark:text-[#a5abbb] mt-1 mb-4">É novo aqui? Siga a trilha, um passo de cada vez — sem se perder entre os módulos. 19 passos, do básico ao desafio.</p>
-      <button onClick={()=>toggle(true)} className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#6cb2ff] text-[#002442] font-headline font-extrabold hover:brightness-110 active:scale-[0.99] transition">▶ Start the Path · Começar a trilha</button>
+    <section className="mb-8 rounded-2xl px-4 py-3 border border-[#6cb2ff]/30 bg-gradient-to-br from-[#123a6b]/10 to-transparent dark:from-[#123a6b]/60 dark:to-[#0e2a4d]/40 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <h2 className="font-headline text-lg font-extrabold text-gray-900 dark:text-[#e5ebfc] whitespace-nowrap">🗺️ New here? Start here!</h2>
+      <p className="text-gray-600 dark:text-[#a5abbb] text-sm flex-1 min-w-[180px]">Siga a trilha, um passo de cada vez · 19 passos</p>
+      <button onClick={()=>toggle(true)} className="px-5 py-2.5 rounded-xl bg-[#6cb2ff] text-[#002442] font-headline font-extrabold whitespace-nowrap hover:brightness-110 active:scale-[0.99] transition">▶ Start the Path</button>
     </section>
   );
   return (
