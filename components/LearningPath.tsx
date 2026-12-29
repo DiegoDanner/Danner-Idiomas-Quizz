@@ -49,6 +49,7 @@ export default function LearningPath() {
   const markVisited=(href:string)=>{ setVisited(prev=>{ const n=new Set(prev); n.add(href); localStorage.setItem('learning_path_visited', JSON.stringify([...n])); return n; }); };
   const [open, setOpen] = useState(false);
   const [openUnit, setOpenUnit] = useState<number|null>(null);
+  const [lockedMsg, setLockedMsg] = useState(false);
   const toggle=(v:boolean)=>{ setOpen(v); };
   useEffect(()=>{ if(sessionStorage.getItem('return_to_path')==='1'){ sessionStorage.removeItem('return_to_path'); setOpen(true); } },[]);
   useEffect(() => {
@@ -73,6 +74,7 @@ export default function LearningPath() {
         <h2 className="font-headline text-3xl font-extrabold text-gray-900 dark:text-[#e5ebfc]">🗺️ Your Learning Path</h2>
         <p className="text-gray-600 dark:text-[#a5abbb] mt-2">Follow the path — one step at a time.<br/>Siga a trilha, um passo de cada vez. 👇</p>
       </div>
+      {lockedMsg && <div className="mt-4 text-center font-headline font-bold text-[#f87171]">🔒 Termine o passo atual primeiro · Finish the current step first</div>}
       {UNITS.map((unit, ui) => (
         <div key={unit.name} className="mt-8">
           <button onClick={()=>setOpenUnit(ui)} className="w-full rounded-2xl px-5 py-3 font-headline font-bold text-center border bg-gray-50 dark:bg-[#121a28] text-gray-900 dark:text-[#e5ebfc]" style={{ borderColor: unit.color + '66', boxShadow: `inset 0 0 0 1px ${unit.color}22`, opacity: ui===shownUnit?1:0.8 }}>{unit.name} <span style={{color:unit.color}}>{ui===shownUnit?'▴':'▾'}</span></button>
@@ -86,13 +88,23 @@ export default function LearningPath() {
               return (
                 <div key={step.title} className="flex flex-col items-center" style={{ transform: `translateX(${OFFSETS[i % OFFSETS.length]}px)` }}>
                   {isCurrent && <div className="mb-1 px-3 py-1 rounded-xl bg-white dark:bg-[#121a28] border-2 font-headline font-bold text-sm animate-bounce" style={{ borderColor: unit.color, color: unit.color }}>START · COMECE AQUI</div>}
-                  <Link href={step.href} aria-label={step.title} className="group relative block" onClick={()=>{ sessionStorage.setItem('return_to_path','1'); if(!step.quizId) markVisited(step.href); }}>
+                  {locked ? (
+                  <button type="button" aria-label={`${step.title} (bloqueado)`} className="group relative block cursor-not-allowed" onClick={()=>{ setLockedMsg(true); setTimeout(()=>setLockedMsg(false), 2500); }}>
                     <span className="flex items-center justify-center w-[72px] h-[72px] rounded-full text-3xl shadow-[0_6px_0_rgba(0,0,0,0.25)] active:translate-y-1 active:shadow-none transition-transform"
                       style={{ backgroundColor: isDone ? 'rgba(255,200,0,0.15)' : locked ? 'rgba(66,72,85,0.15)' : unit.color + '26', border: `2px solid ${isDone ? '#ffc800' : locked ? '#424855' : unit.color}`, opacity: locked ? 0.55 : 1 }}>
                       {isDone ? <Check className="w-9 h-9 text-[#ffc800]" strokeWidth={3.5} /> : locked ? <Lock className="w-7 h-7 text-gray-400 dark:text-[#a5abbb]" /> : <span>{step.emoji}</span>}
                     </span>
                     {isCurrent && <Star className="absolute -top-2 -right-2 w-6 h-6 text-[#ffc800] fill-[#ffc800]" />}
+                  </button>
+                  ) : (
+                  <Link href={step.href} aria-label={step.title} className="group relative block" onClick={()=>{ sessionStorage.setItem('return_to_path','1'); if(!step.quizId) markVisited(step.href); }}>
+                    <span className="flex items-center justify-center w-[72px] h-[72px] rounded-full text-3xl shadow-[0_6px_0_rgba(0,0,0,0.25)] active:translate-y-1 active:shadow-none transition-transform"
+                      style={{ backgroundColor: isDone ? 'rgba(255,200,0,0.15)' : unit.color + '26', border: `2px solid ${isDone ? '#ffc800' : unit.color}` }}>
+                      {isDone ? <Check className="w-9 h-9 text-[#ffc800]" strokeWidth={3.5} /> : <span>{step.emoji}</span>}
+                    </span>
+                    {isCurrent && <Star className="absolute -top-2 -right-2 w-6 h-6 text-[#ffc800] fill-[#ffc800]" />}
                   </Link>
+                  )}
                   <div className="mt-2 text-center w-44">
                     <div className="font-headline font-bold text-sm text-gray-900 dark:text-[#e5ebfc] leading-tight">{step.title}</div>
                     <div className="text-xs text-gray-500 dark:text-[#a5abbb] leading-tight">{step.pt}</div>
