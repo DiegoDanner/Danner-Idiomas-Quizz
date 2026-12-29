@@ -66,24 +66,46 @@
     @media (prefers-reduced-motion: reduce) {
       .quiz-confetti-layer { display: none; }
     }
+
+    /* Danner Idiomas site skin */
+    body { background:#f6f8fc !important; }
+    .dark body, html.dark body { background:#050a14 !important; color:#e5ebfc !important; }
+    .dark .bg-slate-950 { background-color:#050a14 !important; }
+    .dark .bg-slate-900, .dark .dark\:bg-slate-900 { background-color:#121a28 !important; }
+    .dark .bg-slate-800, .dark .dark\:bg-slate-800 { background-color:#1a2436 !important; }
+    .dark .bg-slate-700, .dark .dark\:bg-slate-700 { background-color:#24314a !important; }
+    .dark .border-slate-800, .dark .dark\:border-slate-800 { border-color:rgba(255,255,255,.08) !important; }
+    .dark .border-slate-700, .dark .dark\:border-slate-700 { border-color:rgba(255,255,255,.14) !important; }
+    .dark .text-slate-100, .dark .dark\:text-slate-100 { color:#e5ebfc !important; }
+    .dark .text-slate-300, .dark .dark\:text-slate-300 { color:#c3cbdf !important; }
+    .dark .text-slate-400, .dark .dark\:text-slate-400 { color:#a5abbb !important; }
+    .bg-sky-600, .hover\:bg-sky-700:hover { background-color:#6cb2ff !important; color:#002442 !important; }
+    .text-sky-700, .text-sky-600 { color:#2f7fe0 !important; }
+    .dark .text-sky-300, .dark .dark\:text-sky-300 { color:#6cb2ff !important; }
+    #learningProgressBar { background:linear-gradient(90deg,#91f8b8,#6cb2ff) !important; }
+    header.site-skin { background:rgba(5,10,20,.92) !important; border-bottom:1px solid rgba(255,255,255,.08) !important; }
+    html:not(.dark) header.site-skin { background:rgba(255,255,255,.92) !important; border-bottom:1px solid rgba(15,23,42,.08) !important; }
+    .brand-name { color:#6cb2ff; font-weight:800; font-size:1.15rem; letter-spacing:-.01em; white-space:nowrap; }
+    .brand-sub { line-height:1.15; }
+    .brand-sub b { color:#e5ebfc; font-size:.95rem; }
+    html:not(.dark) .brand-sub b { color:#111827; }
+    .brand-sub b span { color:#6cb2ff; }
+    .brand-sub small { color:#a5abbb; font-size:.68rem; display:block; }
+    @media (max-width:640px){ .brand-sub small{display:none} }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
   <!-- Navigation / Header -->
-  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+  <header class="site-skin backdrop-blur sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-500/25">
-          <i class="fa-solid fa-bolt text-lg"></i>
+        <a href="/" class="brand-name">Danner Idiomas</a>
+        <div class="brand-sub">
+          <b>Knowledge <span>Quizzes</span></b>
+          <small>Challenge your skills with our interactive modules.</small>
         </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-            Simple Modal Verbs
-            <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Easy & Interactive</span>
-          </h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Rules made simple with audio & interactive games</p>
-        </div>
+        <span class="hidden md:inline-flex text-[11px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Simple Modal Verbs · Easy &amp; Interactive</span>
       </div>
 
       <!-- Quick Nav & Dark toggle -->
@@ -111,7 +133,7 @@
         <span id="learningProgressLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">25% complete</span>
       </div>
       <div class="mb-4 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Learning progress">
-        <div id="learningProgressBar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 transition-all duration-300" style="width: 25%"></div>
+        <div id="learningProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#91f8b8] to-[#6cb2ff] transition-all duration-300" style="width: 25%"></div>
       </div>
       <div class="grid grid-cols-4 gap-2">
         <button type="button" data-learning-tab="0" onclick="setLearningStep(0)" aria-current="step" class="learning-tab flex min-w-0 items-center justify-center gap-1.5 rounded-xl bg-sky-600 px-2 py-2 text-xs font-bold text-white transition sm:justify-start sm:px-3">
@@ -131,7 +153,7 @@
 
     <div data-learning-step="0" class="learning-step space-y-8">
     <!-- 3 Golden Rules (Kid & Learner Friendly) -->
-    <section class="bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 rounded-3xl p-5 sm:p-6 text-white shadow-lg relative overflow-hidden">
+    <section class="bg-gradient-to-r from-[#123a6b] via-[#1a3a6b] to-[#3b2a6b] rounded-3xl p-5 sm:p-6 text-white shadow-lg relative overflow-hidden">
       <div class="relative z-10">
         <div class="flex items-center gap-2 text-sky-200 text-xs font-bold uppercase tracking-wider mb-1">
           <i class="fa-solid fa-star"></i> Remember These 3 Easy Rules
